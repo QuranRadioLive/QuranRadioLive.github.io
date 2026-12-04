@@ -200,7 +200,7 @@ if(/[?&]debug=1/.test(location.search))setTimeout(dshow,500);
 let lastFail=0;function fail(){if(!cur)return;dlog();const nw=Date.now();if(nw-lastFail<800)return;lastFail=nw;clearTimeout(failT);clearTimeout(stallT);
  const c=document.querySelector('#c-'+cur.id+' .ctl');
  const note=t=>{toast(t,true);if(c){let e=c.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';c.appendChild(e)}c.style.display='block';e.textContent=t;if(/غير متاحة الآن\. جرّب/.test(t)){const b=document.createElement('button');b.textContent='إعادة المحاولة';b.style.cssText='margin:6px 8px;padding:8px 14px;font:inherit;border-radius:10px;border:1px solid #2e6e57;background:#fff;color:#2e6e57';b.onclick=ev=>{ev.stopPropagation();retryNow()};e.appendChild(b)}}};
- if(cur.type!=='surah'&&ai<(cur.type==='hls'?1:srcs(cur).length-1)){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),600);return}
+ if(cur.type!=='surah'&&ai<(cur.type==='hls'?(cur.alt?2:1):srcs(cur).length-1)){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),600);return}
  if(tries<1){tries++;ai=0;note('انقطع البث، جارٍ إعادة المحاولة...');failT=setTimeout(()=>{if(cur.type==='surah')setS(idx);else play(cur,1)},1500);return}
  tries=0;
  if(skips<3){skips++;note('هذه الإذاعة غير متاحة الآن، جارٍ الانتقال إلى التالية...');failT=setTimeout(()=>{if(cur.type==='surah')setS((idx+1)%cur.list.length);else dstep(1)},2500)}
@@ -218,7 +218,7 @@ function play(s,re){if(!re)ai=0;
  if(hls){hls.destroy();hls=null}
  ls.set('qr-last',s.id);showCont();$('start').style.display='none';
  if(s.type==='surah'){addPick(t);setS(0);return}
- if(s.type==='hls'){if(ai===0&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(s.url);hls.attachMedia(a);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail()})}else a.src=s.url}else a.src=srcs(s)[ai]||s.url;
+ if(s.type==='hls'){if(ai===0&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(s.url);hls.attachMedia(a);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail()})}else a.src=(ai>=2&&s.alt)?s.alt:s.url}else a.src=srcs(s)[ai]||s.url;
  title();go();clearTimeout(stallT);stallT=setTimeout(()=>{if(cur===s&&!a.paused&&a.readyState<3)fail()},14000)}
 function addPick(t){const s=cur,p=document.createElement('div');p.className='pick';p.innerHTML='<select></select><button>التالية</button>';const se=p.querySelector('select');s.list.forEach((n,k)=>{const o=document.createElement('option');o.value=k;o.textContent=n+'. '+SURAHS[n-1];se.appendChild(o)});se.value=idx;se.onchange=()=>setS(+se.value);p.querySelector('button').onclick=()=>setS((idx+1)%s.list.length);t.appendChild(p)}
 function toggle(){a.paused?go():a.pause()}
