@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إذاعات القرآن الكريم</title>
+<meta name="theme-color" content="#2f6f5a">
+<meta name="description" content="إذاعات القرآن الكريم، بث مباشر بدون إعلانات.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="إذاعات القرآن الكريم">
+<meta property="og:description" content="بث مباشر بدون إعلانات لإذاعات القرآن الكريم وقراء مصر والعالم.">
+<meta property="og:image" content="icon-512.png">
+<style>
+:root{--bg:#f6f1e4;--card:#fffdf7;--line:#e3dac0;--ink:#23312b;--mute:#6a7a70;--g:#2f6f5a;--g2:#dcebe3;--gold:#b08a2e}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1f2a25;--line:#33443b;--ink:#eaf1ec;--mute:#9db0a5;--g:#7cc2a6;--g2:#2a3d34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro",Tahoma,sans-serif;font-size:19px;line-height:1.6;padding-bottom:200px}
+header{background:linear-gradient(135deg,#2f6f5a,#3d8a72);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:4px 0 0;opacity:.9;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.top{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.top button{flex:1;min-width:140px;font:inherit;font-size:18px;border:1.5px solid var(--g);background:var(--card);color:var(--g);border-radius:14px;padding:10px;cursor:pointer;min-height:52px}
+.top .pri{background:var(--g);color:#fff}
+.cnt{background:var(--g2);border-radius:14px;padding:10px 16px;margin:0 0 16px;display:flex;justify-content:space-between}
+.start{background:var(--card);border:2px solid var(--g);border-radius:18px;padding:14px;margin:0 0 16px;text-align:center}
+.start button{font:inherit;font-size:24px;font-weight:700;background:var(--g);color:var(--bg);border:0;border-radius:14px;padding:12px 24px;margin-top:8px;cursor:pointer}
+section{margin-bottom:22px}
+h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 10px}
+.si{width:38px;height:38px;border-radius:12px;background:var(--g2);color:var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.grid{display:grid;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.card.on{border-color:var(--g);box-shadow:0 6px 18px rgba(47,111,90,.2)}
+.main{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:12px 14px;font:inherit;color:inherit;text-align:right;cursor:pointer;min-height:72px}
+.ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--g2);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:26px}
+.on .ic{background:var(--g);color:var(--bg)}
+.tx{flex:1}.tx b{display:block;font-size:20px;line-height:1.4}.tx small{color:var(--mute);font-size:15px}
+.pp{flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:16px}
+.sm{flex:0 0 36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:16px;margin-inline-end:8px}
+.ctl{padding:0 14px 12px}.src{font-size:14px;color:var(--mute);margin-bottom:8px}
+.pick{display:flex;gap:8px}.pick select{flex:1;font:inherit;font-size:18px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.pick button{font:inherit;font-size:17px;border:0;background:var(--g);color:var(--bg);border-radius:10px;padding:0 14px;cursor:pointer}
+.err{color:#c0414d;font-size:16px;margin-top:6px}
+a.lk{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px;color:inherit;text-decoration:none}
+a.lk b{display:block}a.lk small{color:var(--mute)}
+.note{font-size:15px;color:var(--mute);line-height:1.8;padding:8px 4px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:3px solid var(--g);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+#bar .in{max-width:760px;margin:0 auto}
+#now{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#srcl{font-size:14px;color:var(--mute);min-height:20px;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:center}
+#pb{flex:1;font:inherit;font-size:24px;font-weight:700;border:0;border-radius:14px;padding:10px;background:var(--g);color:var(--bg);min-height:58px;cursor:pointer}
+#vol{width:35%}
+dialog{border:0;border-radius:20px;padding:20px;max-width:360px;background:var(--card);color:var(--ink);text-align:center;font:inherit}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog button{font:inherit;font-size:18px;margin:6px;border:0;border-radius:12px;padding:10px 16px;background:var(--g);color:var(--bg);cursor:pointer}
+#qr svg,#qr img{width:220px;height:220px;background:#fff;padding:8px;border-radius:12px}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:20px}.eq u{width:4px;background:var(--bg);border-radius:2px;animation:b 1s infinite ease-in-out}.eq u:nth-child(2){animation-delay:.2s}.eq u:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,100%{height:6px}50%{height:20px}}
+@media (prefers-reduced-motion:reduce){.eq u{animation:none;height:14px}}
+</style>
+</head>
+<body>
+<header><h1>إذاعات القرآن الكريم</h1><p>بث مباشر بدون إعلانات</p></header>
+<main>
+<div class="top">
+<button class="pri" id="cont" style="display:none"></button>
+<button id="inst" style="display:none">تثبيت التطبيق</button>
+<button id="share">مشاركة / رمز QR</button>
+</div>
+<div class="cnt"><span>مدة استماعك</span><b id="tot">0 دقيقة</b></div>
+<div id="start" class="start" style="display:none"></div>
+<div id="list"></div>
+<section><h2><span class="si">↗</span>المزيد من المواقع الرسمية</h2>
+<p class="note">روابط تفتح موقع المصدر الأصلي مع نسب الحقوق لأصحابها. لا نبث صوتها داخل التطبيق.</p>
+<div id="links"></div></section>
+<p class="note"><b>المصادر والحقوق:</b> لا يستضيف هذا التطبيق أي صوت، وإنما يبث مباشرة من المصادر الأصلية: إذاعات القراء والتسجيلات من موقع mp3quran.net، وإذاعة القرآن الكريم من القاهرة من الهيئة الوطنية للإعلام (misrquran.gov.eg). جميع الحقوق لأصحابها. نموذج أولي للمراجعة.</p>
+</main>
+<div id="bar"><div class="in">
+<div id="now">اختر إذاعة للاستماع</div><div id="srcl"></div>
+<div class="row"><button id="pb">▶ تشغيل</button><input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="الصوت"></div>
+</div></div>
+<dialog id="dlg"><h3>شارك التطبيق</h3><div id="qr"></div><p id="url" style="word-break:break-all;font-size:14px"></p><button id="nat">مشاركة</button><button id="cp">نسخ الرابط</button><button id="cl">إغلاق</button></dialog>
+<audio id="a" preload="none"></audio>
+<script src="data.js"></script><script src="hls.min.js"></script><script src="qrcode.js"></script>
+<script>
+const $=id=>document.getElementById(id),a=$('a');
+const ALL=SECTIONS.flatMap(s=>s.s),byId=id=>ALL.find(x=>x.id===id);
+let cur=null,idx=0,hls=null;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const baseUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>0?h+' ساعة و '+m+' دقيقة':m+' دقيقة'};
+let total=+ls.get('qr-total')||0;$('tot').textContent=fmt(total);
+const L=$('list');
+SECTIONS.forEach(sec=>{const e=document.createElement('section');e.innerHTML='<h2><span class="si">'+sec.i+'</span>'+sec.t+'</h2><div class="grid"></div>';const g=e.querySelector('.grid');
+ sec.s.forEach(s=>{const c=document.createElement('div');c.className='card';c.id='c-'+s.id;
+  c.innerHTML='<div class="main" role="button" tabindex="0"><span class="ic">۞</span><span class="tx"><b></b><small></small></span><button class="sm" aria-label="مشاركة رابط هذه الإذاعة">⤴</button><span class="pp">▶</span></div><div class="ctl" style="display:none"></div>';
+  c.querySelector('b').textContent=s.n;c.querySelector('small').textContent=s.type==='hls'?'بث مباشر رسمي':s.d;
+  const m=c.querySelector('.main');m.onclick=ev=>{if(ev.target.closest('.sm')){share(s);return}on(s)&&0;sel(s)};
+  m.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(s)}};
+  g.appendChild(c)});L.appendChild(e)});
+LINKS.forEach(l=>{const x=document.createElement('a');x.className='lk';x.href=l.u;x.target='_blank';x.rel='noopener noreferrer';x.innerHTML='<b></b><small></small>';x.querySelector('b').textContent=l.n;x.querySelector('small').textContent=l.d;$('links').appendChild(x)});
+function on(){}
+function sel(s){cur===s?toggle():play(s)}
+function fail(){const c=document.querySelector('#c-'+cur.id+' .ctl');let e=c.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';c.appendChild(e)}c.style.display='block';e.textContent='تعذر التشغيل الآن. تأكد من الإنترنت وحاول مرة أخرى.'}
+function go(){return a.play().catch(()=>{if(cur)fail()})}
+function setS(i){idx=i;a.src=cur.base+String(cur.list[i]).padStart(3,'0')+'.mp3';const so=document.querySelector('#c-'+cur.id+' select');if(so)so.value=i;title();go()}
+function title(){$('now').textContent=cur.n+(cur.type==='surah'?' - سورة '+SURAHS[cur.list[idx]-1]:'');$('srcl').textContent='المصدر: '+cur.src;meta()}
+function play(s){
+ document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');const t=c.querySelector('.ctl');t.style.display='none';t.innerHTML=''});
+ cur=s;const c=$('c-'+s.id);c.classList.add('on');const t=c.querySelector('.ctl');t.style.display='block';t.innerHTML='<div class="src"></div>';t.querySelector('.src').textContent='المصدر: '+s.src;
+ if(hls){hls.destroy();hls=null}
+ ls.set('qr-last',s.id);showCont();$('start').style.display='none';
+ if(s.type==='surah'){const p=document.createElement('div');p.className='pick';p.innerHTML='<select></select><button>التالية ⏭</button>';const se=p.querySelector('select');s.list.forEach((n,k)=>{const o=document.createElement('option');o.value=k;o.textContent=n+'. '+SURAHS[n-1];se.appendChild(o)});se.onchange=()=>setS(+se.value);p.querySelector('button').onclick=()=>setS((idx+1)%s.list.length);t.appendChild(p);setS(0);return}
+ if(s.type==='hls'){if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(s.url);hls.attachMedia(a);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)fail()})}else a.src=s.url}else a.src=s.url;
+ title();go()}
+function toggle(){a.paused?go():a.pause()}
+$('pb').onclick=()=>{if(!cur){const l=byId(ls.get('qr-last'))||ALL[0];play(l)}else toggle()};
+a.onplay=()=>{$('pb').textContent='⏸ إيقاف مؤقت';ui(true);if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing'};
+a.onpause=()=>{$('pb').textContent='▶ تشغيل';ui(false);if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused'};
+a.onerror=()=>{if(cur)fail()};
+a.onended=()=>{if(cur&&cur.type==='surah')setS((idx+1)%cur.list.length)};
+function ui(p){if(!cur)return;const c=$('c-'+cur.id);c.querySelector('.pp').textContent=p?'⏸':'▶';c.querySelector('.ic').innerHTML=p?'<i class="eq"><u></u><u></u><u></u></i>':'۞'}
+$('vol').oninput=e=>a.volume=e.target.value;
+setInterval(()=>{if(!a.paused&&cur){total++;if(total%5===0){ls.set('qr-total',total)}$('tot').textContent=fmt(total)}},1000);
+function meta(){if(!('mediaSession'in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:cur.type==='surah'?'سورة '+SURAHS[cur.list[idx]-1]:cur.n,artist:cur.type==='surah'?cur.n:'إذاعات القرآن الكريم',album:cur.src,artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+ const m=navigator.mediaSession;m.setActionHandler('play',()=>go());m.setActionHandler('pause',()=>a.pause());
+ const nx=cur.type==='surah'?()=>setS((idx+1)%cur.list.length):null,pv=cur.type==='surah'?()=>setS((idx-1+cur.list.length)%cur.list.length):null;
+ try{m.setActionHandler('nexttrack',nx);m.setActionHandler('previoustrack',pv)}catch(e){}}
+function showCont(){const l=byId(ls.get('qr-last'));const b=$('cont');if(l){b.style.display='';b.textContent='▶ متابعة: '+l.n;b.onclick=()=>{play(l);$('c-'+l.id).scrollIntoView({block:'center'})}}}
+showCont();
+const link=s=>baseUrl()+'?s='+s.id;
+function share(s){openDlg(s?link(s):baseUrl(),s?s.n:'إذاعات القرآن الكريم')}
+function openDlg(u,t){$('url').textContent=u;const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag(5,0);
+ $('nat').style.display=navigator.share?'':'none';$('nat').onclick=()=>navigator.share({title:t,text:t,url:u}).catch(()=>{});
+ $('cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>$('cp').textContent='تم النسخ').catch(()=>{$('cp').textContent='انسخ الرابط أعلاه يدويا'})};$('cp').textContent='نسخ الرابط';$('dlg').showModal()}
+$('share').onclick=()=>share(cur);$('cl').onclick=()=>$('dlg').close();
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').style.display=''});
+$('inst').onclick=()=>{if(dip){dip.prompt();dip=null;$('inst').style.display='none'}};
+const p=new URLSearchParams(location.search).get('s');
+if(p&&byId(p)){const s=byId(p),b=$('start');b.style.display='block';b.innerHTML='<div></div><button></button>';b.querySelector('div').textContent=s.n;b.querySelector('button').textContent='▶ اضغط للاستماع';b.querySelector('button').onclick=()=>{play(s);$('c-'+s.id).scrollIntoView({block:'center'})}}
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
