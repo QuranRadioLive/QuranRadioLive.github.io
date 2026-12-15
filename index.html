@@ -175,6 +175,15 @@ h2{font-size:24px;margin:6px 0 12px}
 <div id="drive"><button class="x" id="dx">إغلاق</button><div class="dn" id="dname"></div><button id="dpp">تشغيل</button><div class="r"><button class="s" id="dprev">السابقة</button><button class="s" id="dnext">التالية</button></div></div>
 <div id="toast" role="status" aria-live="polite" style="display:none"></div>
 <audio id="a" preload="none"></audio>
+<!--
+  Attribution note (kept out of the visible UI on Ahmed's request, Dec 15 2026):
+  every station's source credit lives in data.js in the "src" field of its entry, and the
+  footer block "المصادر والحقوق" states the sources for the whole app. The active station's
+  credit is also written to the card and to #srcl as a data-source attribute, so it stays in
+  the DOM for anyone inspecting the page, but it is not shown on screen. The adhkar card keeps
+  its own "المصدر: رواه البخاري" line because there it refers to the hadith reference, not to
+  an audio source.
+-->
 <script src="data.js"></script><script src="adhkar.js"></script><script src="hls.min.js"></script><script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id),a=$('a');
@@ -206,7 +215,7 @@ function render(){
   arr.forEach(s=>g.appendChild(mk(s)));L.appendChild(e)});
  const ch=$('chips');ch.innerHTML='';[...L.querySelectorAll('section')].forEach(sc=>{const b=document.createElement('button');b.textContent=sc.dataset.t;b.onclick=()=>sc.scrollIntoView({behavior:'smooth',block:'start'});ch.appendChild(b)});ch.style.display=ch.children.length>1?'flex':'none';
  if(!L.children.length)L.innerHTML='<p class="note">لا توجد نتائج.</p>';
- if(cur){const c=$('c-'+cur.id);if(c){const t=c.querySelector('.ctl');t.style.display='block';t.innerHTML='<div class="src"></div>';t.querySelector('.src').textContent='المصدر: '+cur.src;if(cur.type==='surah'){addPick(t)}ui(!a.paused)}}}
+ if(cur){const c=$('c-'+cur.id);if(c){const t=c.querySelector('.ctl');t.style.display=cur.type==='surah'?'block':'none';t.innerHTML='';c.dataset.source=cur.src;if(cur.type==='surah'){addPick(t)}ui(!a.paused)}}}
 $('q').oninput=render;
 $('azs').checked=ls.get('qr-az')==='1';$('azs').onchange=()=>{ls.set('qr-az',$('azs').checked?'1':'0');render()};
 $('auto').checked=ls.get('qr-auto')==='1';$('auto').onchange=()=>ls.set('qr-auto',$('auto').checked?'1':'0');
@@ -250,10 +259,10 @@ setInterval(()=>{if(!cur||!wantPlay)return;const t=a.currentTime;
 function dwl(m){DBG.push(new Date().toLocaleTimeString('en-GB')+' | '+(cur?cur.id:'-')+' | watchdog '+m+' | rs='+a.readyState+' ns='+a.networkState);if(DBG.length>40)DBG.shift()}
 function go(){wantPlay=true;return a.play().catch(e=>{if(cur&&e&&e.name!=='AbortError'&&e.name!=='NotAllowedError')fail()})}
 function setS(i){idx=i;a.src=cur.base+String(cur.list[i]).padStart(3,'0')+'.mp3';const so=document.querySelector('#c-'+cur.id+' select');if(so)so.value=i;title();go()}
-function title(){$('now').textContent=cur.n+(cur.type==='surah'?' - سورة '+SURAHS[cur.list[idx]-1]:'');$('srcl').textContent='المصدر: '+cur.src;meta()}
+function title(){$('now').textContent=cur.n+(cur.type==='surah'?' - سورة '+SURAHS[cur.list[idx]-1]:'');const sl=$('srcl');sl.textContent='';sl.dataset.source=cur.src;meta()}
 function play(s,re){if(!re)ai=0;lastAdv=Date.now();lastT=-1;if(!re){rl=0;lvl=0}
  document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');const t=c.querySelector('.ctl');t.style.display='none';t.innerHTML=''});
- cur=s;const c=$('c-'+s.id);if(!c){render();}const c2=$('c-'+s.id);c2.classList.add('on');const t=c2.querySelector('.ctl');t.style.display='block';t.innerHTML='<div class="src"></div>';t.querySelector('.src').textContent='المصدر: '+s.src;
+ cur=s;const c=$('c-'+s.id);if(!c){render();}const c2=$('c-'+s.id);c2.classList.add('on');const t=c2.querySelector('.ctl');t.style.display=s.type==='surah'?'block':'none';t.innerHTML='';c2.dataset.source=s.src;
  if(hls){hls.destroy();hls=null}
  ls.set('qr-last',s.id);showCont();$('start').style.display='none';
  if(s.type==='surah'){addPick(t);setS(0);return}
