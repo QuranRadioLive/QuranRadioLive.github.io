@@ -1,4 +1,4 @@
-const C='quran-radio-v38';
+const C='quran-radio-v39';
 const A=['./','index.html','data.js','adhkar.js','hls.min.js','qrcode.js','fonts/noto-ar-400.woff2','fonts/noto-ar-700.woff2','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png','og-image.png','logo.svg',
 'avatars/ajmi.jpg','avatars/basit.jpg','avatars/budair.jpg','avatars/dosari.jpg','avatars/flag-eg.png','avatars/flag-sa.png','avatars/ghamdi.jpg','avatars/husary.jpg','avatars/minshawi.jpg','avatars/muaiqly.jpg','avatars/qatami.jpg','avatars/refaat.jpg','avatars/shuraim.jpg','avatars/banna.jpg','avatars/sudais.jpg','avatars/tablawi.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
