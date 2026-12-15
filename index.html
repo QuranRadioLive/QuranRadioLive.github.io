@@ -171,12 +171,16 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background-image:
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
 header h1{background:linear-gradient(180deg,#f9eecb 0%,#eeda9e 42%,#d2ad5f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 }
-header p.sub2{position:relative;border-color:rgba(224,195,119,.6);padding:2px 18px}
+header p.sub2{position:relative;border-color:rgba(224,195,119,.6);padding:2px 18px;color:#fff}
 header p.sub2::before{content:"";position:absolute;inset:2px;border:1px solid rgba(224,195,119,.3);border-radius:999px;pointer-events:none}
 header p.sub2 i{position:absolute;top:50%;width:4px;height:4px;background:rgba(224,195,119,.9);transform:translateY(-50%) rotate(45deg)}
 header p.sub2 i:first-of-type{right:7px}
 header p.sub2 i:last-of-type{left:7px}
 @media (max-width:380px){.main{gap:8px;padding:10px}.ic{flex:0 0 44px;height:44px}.pp{flex:0 0 46px;height:46px}.sm{flex:0 0 30px;height:30px}}
+.lst{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 2px 10px;font-size:12px;color:var(--mute)}
+.lst svg{flex:0 0 auto;color:var(--gold);opacity:.9}
+.lst b{color:var(--gold);font-weight:600}
+.lst i{font-style:normal;opacity:.7}
 </style>
 </head>
 <body>
@@ -187,6 +191,7 @@ header p.sub2 i:last-of-type{left:7px}
 
 <div class="sbox"><svg class="mag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input id="q" type="search" placeholder="ابحث عن إذاعة أو قارئ..." aria-label="بحث" autocomplete="off"></div>
 <nav id="chips" aria-label="الأقسام"></nav>
+<div class="lst" id="lst" aria-live="polite"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v5.6l4.2 2.5.9-1.6-3.1-1.9V7z"/></svg><span id="lstT"></span></div>
 <div id="start" class="start" style="display:none"></div>
 
 
@@ -198,7 +203,6 @@ header p.sub2 i:last-of-type{left:7px}
 <div class="nt" id="aios" style="display:none"><b>لتفعيل التنبيهات على الآيفون (iOS 16.4 أو أحدث):</b><ol style="margin:6px 0 0;padding-right:22px"><li>افتح هذا الموقع في متصفح Safari.</li><li>اضغط زر المشاركة (المربع والسهم).</li><li>اختر "إضافة إلى الشاشة الرئيسية" ثم "إضافة".</li><li>افتح التطبيق من أيقونته على الشاشة الرئيسية، ثم اضغط "تفعيل تنبيه يومي".</li></ol></div>
 <div class="nt" id="apv">نحفظ فقط رمز تنبيه مجهول ووقتك المختار، بدون اسم أو رقم أو بريد. يمكنك إيقافه في أي وقت.</div></section>
 <div class="opts"><label><input type="checkbox" id="azs"> ترتيب أبجدي</label><label><input type="checkbox" id="auto"> تشغيل آخر إذاعة عند الفتح</label></div>
-<div class="cnt"><span>مدة استماعك</span><b id="tot">0 دقيقة</b></div>
 <div class="top">
 <button class="pri" id="cont" style="display:none"></button>
 <button id="inst" style="display:none">تثبيت التطبيق</button>
@@ -245,8 +249,26 @@ let cur=null,idx=0,hls=null;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const baseUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 try{const src0=new URLSearchParams(location.search).get('src');if(src0&&!ls.get('qr-src'))ls.set('qr-src',src0.slice(0,40))}catch(e){}
-const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>0?h+' ساعة و '+m+' دقيقة':m+' دقيقة'};
-let total=+ls.get('qr-total')||0;$('tot').textContent=fmt(total);
+const arD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const arNum=(n,one,two,plur,sing)=>{const v=Math.round(n);if(v===1)return one;if(v===2)return two;return arD(v)+' '+(v>=3&&v<=10?plur:sing)};
+const fmt=s=>{const m=Math.floor(s/60);if(s<60)return 'أقل من دقيقة';if(m<60)return arNum(m,'دقيقة واحدة','دقيقتين','دقائق','دقيقة');
+ const hh=Math.floor(m/60),r=m%60,hs=arNum(hh,'ساعة واحدة','ساعتين','ساعات','ساعة');return r?hs+' و'+arNum(r,'دقيقة واحدة','دقيقتين','دقائق','دقيقة'):hs};
+let total=+ls.get('qr-total')||0,dsec=+ls.get('qr-lt-dsec')||0,dkey=ls.get('qr-lt-day')||'';
+const dstr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function ltSave(){ls.set('qr-total',Math.round(total));ls.set('qr-lt-dsec',Math.round(dsec));ls.set('qr-lt-day',dkey)}
+function ltPaint(){const t=dstr();if(dkey!==t){dkey=t;dsec=0}
+ const b=$('lstT');if(!b)return;
+ b.innerHTML='<b>'+fmt(total)+'</b> استماع'+(dsec>=60?' <i>· النهاردة '+fmt(dsec)+'</i>':'');}
+let _ltLast=null,_ltAt=0;
+function ltAdd(d){if(dkey!==dstr()){dkey=dstr();dsec=0}total+=d;dsec+=d;const n=Date.now();if(n-_ltAt>4000){_ltAt=n;ltSave()}ltPaint()}
+a.addEventListener('timeupdate',()=>{const t=a.currentTime;if(_ltLast!=null&&!a.paused&&!a.seeking){const d=t-_ltLast;if(d>0&&d<3)ltAdd(d)}_ltLast=t});
+a.addEventListener('play',()=>{_ltLast=a.currentTime});
+a.addEventListener('seeking',()=>{_ltLast=a.currentTime});
+a.addEventListener('pause',()=>{_ltLast=null;ltSave()});
+a.addEventListener('ended',()=>{_ltLast=null;ltSave()});
+addEventListener('pagehide',ltSave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ltSave()});
+ltPaint();
 const L=$('list');
 const AV=['#c19b47','#b8913f','#a98b3a','#c9a44f','#9c7f33','#bf9a46','#ad8c3c','#d0aa55'];
 const avc=n=>{if(n.includes('القاهرة'))return '#245a49';let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return AV[h%AV.length]};
@@ -345,7 +367,6 @@ a.onended=()=>{if(cur&&cur.type==='surah')setS((idx+1)%cur.list.length);else if(
 function st(){const x=$('stx'),d=$('st');if(!x)return;const on=!!cur&&!a.paused;x.textContent=!cur?'جاهز للتشغيل':(cur.type==='surah'?cur.n:(on?'بث مباشر \u2022 يعمل الآن':'متوقف'));d.classList.toggle('on',on)}
 function ui(p){if(!cur)return;const c=$('c-'+cur.id);if(!c)return;c.querySelector('.pp').innerHTML=p?PAUSE:PLAY;c.querySelector('.ic').innerHTML=(p&&!(cur.img&&window.IMGS))?'<i class="eq"><u></u><u></u><u></u></i>':ico(cur)}
 $('vol').oninput=e=>a.volume=e.target.value;
-setInterval(()=>{if(!a.paused&&cur){total++;if(total%5===0){ls.set('qr-total',total)}$('tot').textContent=fmt(total)}},1000);
 function meta(){if(!('mediaSession'in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:cur.type==='surah'?'سورة '+SURAHS[cur.list[idx]-1]:cur.n,artist:cur.type==='surah'?cur.n:'قرآنك',album:cur.src,artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
  const m=navigator.mediaSession;m.setActionHandler('play',()=>go());m.setActionHandler('pause',()=>{wantPlay=false;a.pause()});
  const nx=cur.type==='surah'?()=>setS((idx+1)%cur.list.length):null,pv=cur.type==='surah'?()=>setS((idx-1+cur.list.length)%cur.list.length):null;
