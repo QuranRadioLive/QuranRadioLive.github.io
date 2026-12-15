@@ -72,8 +72,8 @@ dialog{border:0;border-radius:20px;padding:20px;max-width:360px;background:var(-
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog button{font:inherit;font-size:18px;margin:6px;border:0;border-radius:12px;padding:10px 16px;background:var(--g);color:var(--bg);cursor:pointer}
 #qr svg,#qr img{width:220px;height:220px;background:#fff;padding:8px;border-radius:12px}
-.eq{display:inline-flex;gap:3px;align-items:flex-end;height:20px}.eq u{width:4px;background:var(--bg);border-radius:2px;animation:b 1s infinite ease-in-out}.eq u:nth-child(2){animation-delay:.2s}.eq u:nth-child(3){animation-delay:.4s}
-@keyframes b{0%,100%{height:6px}50%{height:20px}}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:20px}.eq u{width:4px;height:20px;transform-origin:bottom;background:var(--bg);border-radius:2px;animation:b 1s infinite ease-in-out}.eq u:nth-child(2){animation-delay:.2s}.eq u:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.eq u{animation:none;height:14px}}
 
 :root{--sh:0 2px 10px rgba(35,49,43,.08)}
@@ -165,7 +165,7 @@ h2{font-size:24px;margin:6px 0 12px}
 <section><h2><span class="si">↗</span>المزيد من المواقع الرسمية</h2>
 <p class="note">روابط تفتح موقع المصدر الأصلي مع نسب الحقوق لأصحابها. لا نبث صوتها داخل التطبيق.</p>
 <div id="links"></div></section>
-<p class="note"><b>المصادر والحقوق:</b> لا يستضيف هذا التطبيق أي صوت، وإنما يبث مباشرة من مصادره: إذاعات القراء والتسجيلات وإذاعة القرآن الكريم السعودية من قائمة mp3quran.net؛ وإذاعة القرآن الكريم من القاهرة من الهيئة الوطنية للإعلام (misrquran.gov.eg) مع مصدر احتياطي مُدرج في دلائل عامة وغير مؤكد رسميًا؛ وقناة السنة النبوية (بث تلفزيوني يُسمع كصوت) من رابط منشور في قوائم عامة وليس من موقع الهيئة الرسمي؛ والمصحف المعلم للشيخ الحصري (تعليم الصغار) من أرشيف الإنترنت (archive.org)، وهو تسجيل رفعه أحد المستخدمين وليس مصدرًا رسميًا. جميع الحقوق لأصحابها.</p>
+<p class="note"><b>المصادر والحقوق:</b> لا يستضيف هذا التطبيق أي صوت، وإنما يبث مباشرة من مصادره: إذاعات القراء والتسجيلات وإذاعة القرآن الكريم السعودية من قائمة mp3quran.net؛ وإذاعة القرآن الكريم من القاهرة تُبث عبر مصدر احتياطي مُدرج في دلائل عامة وغير مؤكد رسميًا، مع البث الرسمي من الهيئة الوطنية للإعلام (misrquran.gov.eg) كبديل؛ وقناة السنة النبوية (بث تلفزيوني يُسمع كصوت) من رابط منشور في قوائم عامة وليس من موقع الهيئة الرسمي؛ والمصحف المعلم للشيخ الحصري (تعليم الصغار) من أرشيف الإنترنت (archive.org)، وهو تسجيل رفعه أحد المستخدمين وليس مصدرًا رسميًا. جميع الحقوق لأصحابها.</p>
 </main>
 <div id="bar"><div class="in">
 <div id="now">اختر إذاعة للاستماع</div><div id="srcl"></div>
@@ -215,6 +215,8 @@ const PLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><
 function on(){}
 function sel(s){cur===s?toggle():play(s)}
 let ai=0;const srcs=s=>{const u=s.url||'';return u.indexOf('backup.qurango.net/radio/')>0?[u.replace('backup.qurango.net','qurango.net'),u]:[u]};
+const isHls=u=>/\.m3u8(\?|$)/i.test(u||'');
+const slist=s=>{if(!s||s.type==='surah')return[];if(s.type==='multi')return(s.urls||[]).filter(Boolean).slice();if(s.type==='hls')return s.alt?[s.url,s.alt]:[s.url];return srcs(s)};
 let tries=0,skips=0,failT=null,stallT=null,toastT=null;
 function toast(t,keep){const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(toastT);if(!keep)toastT=setTimeout(()=>{x.style.display='none'},5000)}
 const DBG=[];function dlog(){const e=a.error;DBG.push(new Date().toLocaleTimeString('en-GB')+' | '+(cur?cur.id:'-')+' | src='+(a.currentSrc||a.src||'').replace('https://','').slice(0,60)+' | err='+(e?e.code:'-')+' | rs='+a.readyState+' ns='+a.networkState+' | try='+ai);if(DBG.length>40)DBG.shift();const d=document.getElementById('dbgp');if(d&&d.style.display==='block')dshow()}
@@ -224,13 +226,13 @@ if(/[?&]debug=1/.test(location.search))setTimeout(dshow,500);
 let lastFail=0;function fail(){if(!cur)return;dlog();const nw=Date.now();if(nw-lastFail<800)return;lastFail=nw;clearTimeout(failT);clearTimeout(stallT);
  const c=document.querySelector('#c-'+cur.id+' .ctl');
  const note=t=>{toast(t,true);if(c){let e=c.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';c.appendChild(e)}c.style.display='block';e.textContent=t;if(/غير متاحة الآن\. جرّب/.test(t)){const b=document.createElement('button');b.textContent='إعادة المحاولة';b.style.cssText='margin:6px 8px;padding:8px 14px;font:inherit;border-radius:10px;border:1px solid #2e6e57;background:#fff;color:#2e6e57';b.onclick=ev=>{ev.stopPropagation();retryNow()};e.appendChild(b)}}};
- if(cur.type!=='surah'&&ai<(cur.type==='hls'?(cur.alt?2:1):srcs(cur).length-1)){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),600);return}
+ if(cur.type!=='surah'&&ai<slist(cur).length-1){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),600);return}
  if(tries<1){tries++;ai=0;note('انقطع البث، جارٍ إعادة المحاولة...');failT=setTimeout(()=>{if(cur.type==='surah')setS(idx);else play(cur,1)},1500);return}
  tries=0;
  if(skips<3){skips++;note('هذه الإذاعة غير متاحة الآن، جارٍ الانتقال إلى التالية...');failT=setTimeout(()=>{if(cur.type==='surah')setS((idx+1)%cur.list.length);else dstep(1)},2500)}
  else{skips=0;note('هذه الإذاعة غير متاحة الآن. جرّب إذاعة أخرى.')}}
 a.addEventListener('playing',()=>{tries=0;skips=0;clearTimeout(stallT);clearTimeout(failT);$('toast').style.display='none';const e=document.querySelector('.err');if(e)e.remove()});
-a.addEventListener('waiting',()=>{clearTimeout(stallT);stallT=setTimeout(()=>{if(cur&&!a.paused&&a.readyState<3)fail()},15000)});
+a.addEventListener('waiting',()=>{clearTimeout(stallT);const w=(cur&&(cur.type==='surah'||isHls((slist(cur)[ai]||''))))?15000:8000;stallT=setTimeout(()=>{if(cur&&!a.paused&&a.readyState<3)fail()},w)});
 a.addEventListener('canplay',()=>clearTimeout(stallT));
 function retryNow(){tries=0;skips=0;ai=0;if(cur){if(cur.type==='surah')setS(idx);else play(cur,1)}}
 let wantPlay=false;let lastT=-1,lastAdv=Date.now(),rl=0,lvl=0;
@@ -239,10 +241,10 @@ setInterval(()=>{if(!cur||!wantPlay)return;const t=a.currentTime;
  const st=Date.now()-lastAdv;
  if(a.paused&&st>3000&&!a.ended){go();return}
  if(st>10000&&lvl===0){lvl=1;toast('انقطع البث، جارٍ الاستئناف...');dwl('stall1');if(hls){try{hls.recoverMediaError();hls.startLoad()}catch(e){}}go()}
- if(st>20000){lastAdv=Date.now();lvl=0;
+ if(st>(isHls((cur&&slist(cur)[ai])||'')?20000:12000)){lastAdv=Date.now();lvl=0;
   if(rl<12){rl++;toast('جارٍ إعادة الاتصال بالبث...');dwl('reload'+rl);
    if(cur.type==='surah'){const pos=a.currentTime;setS(idx);a.addEventListener('loadedmetadata',()=>{try{a.currentTime=pos}catch(e){}},{once:true})}
-   else{const n=cur.type==='hls'?(cur.alt?3:2):srcs(cur).length;ai=(rl-1)%n;play(cur,1)}}
+   else{const n=Math.max(1,slist(cur).length);ai=(rl-1)%n;play(cur,1)}}
   else{wantPlay=false;toast('تعذر استئناف البث. اضغط تشغيل أو جرّب إذاعة أخرى.',true)}}
 },1000);
 function dwl(m){DBG.push(new Date().toLocaleTimeString('en-GB')+' | '+(cur?cur.id:'-')+' | watchdog '+m+' | rs='+a.readyState+' ns='+a.networkState);if(DBG.length>40)DBG.shift()}
@@ -255,8 +257,15 @@ function play(s,re){if(!re)ai=0;lastAdv=Date.now();lastT=-1;if(!re){rl=0;lvl=0}
  if(hls){hls.destroy();hls=null}
  ls.set('qr-last',s.id);showCont();$('start').style.display='none';
  if(s.type==='surah'){addPick(t);setS(0);return}
- if(s.type==='hls'){if(ai===0&&window.Hls&&Hls.isSupported()){hls=new Hls({startLevel:0,capLevelToPlayerSize:false,maxBufferLength:30,manifestLoadingMaxRetry:4,levelLoadingMaxRetry:4,fragLoadingMaxRetry:6});let hr=0;hls.loadSource(s.url);hls.attachMedia(a);hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;if(hr<3){hr++;try{if(d.type===Hls.ErrorTypes.MEDIA_ERROR)hls.recoverMediaError();else hls.startLoad();return}catch(e){}}fail()})}else a.src=(ai>=2&&s.alt)?s.alt:s.url}else a.src=srcs(s)[ai]||s.url;
- title();go();clearTimeout(stallT);stallT=setTimeout(()=>{if(cur===s&&!a.paused&&a.readyState<3)fail()},14000)}
+ const SL=slist(s),su=SL[ai]||SL[0]||s.url;
+ if(isHls(su)&&window.Hls&&Hls.isSupported()){hls=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,manifestLoadingMaxRetry:2,manifestLoadingRetryDelay:700,levelLoadingMaxRetry:4,fragLoadingMaxRetry:6});let hr=0;
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{try{if(hls.levels&&hls.levels.length>1)hls.autoLevelCapping=0}catch(e){}});
+  hls.loadSource(su);hls.attachMedia(a);
+  hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;
+   if(d.details===Hls.ErrorDetails.MANIFEST_LOAD_ERROR||d.details===Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT||d.details===Hls.ErrorDetails.MANIFEST_PARSING_ERROR){fail();return}
+   if(hr<2){hr++;try{if(d.type===Hls.ErrorTypes.MEDIA_ERROR)hls.recoverMediaError();else hls.startLoad();return}catch(e){}}
+   fail()})}else a.src=su;
+ title();go();clearTimeout(stallT);const sw_=(s.type==='surah'||isHls(su))?14000:8000;stallT=setTimeout(()=>{if(cur===s&&!a.paused&&a.readyState<3)fail()},sw_)}
 function addPick(t){const s=cur,p=document.createElement('div');p.className='pick';p.innerHTML='<select></select><button>التالية</button>';const se=p.querySelector('select');s.list.forEach((n,k)=>{const o=document.createElement('option');o.value=k;o.textContent=n+'. '+SURAHS[n-1];se.appendChild(o)});se.value=idx;se.onchange=()=>setS(+se.value);p.querySelector('button').onclick=()=>setS((idx+1)%s.list.length);t.appendChild(p)}
 function toggle(){a.paused?go():(wantPlay=false,a.pause())}
 $('pb').onclick=()=>{if(!cur){const l=byId(ls.get('qr-last'))||ALL[0];play(l)}else toggle()};
