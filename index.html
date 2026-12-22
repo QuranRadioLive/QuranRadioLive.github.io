@@ -37,6 +37,7 @@
 :root{
 --bg:#0a221a;--card:#154736;--card2:#1a5642;--line:rgba(224,195,119,.16);--line2:rgba(224,195,119,.4);
 --ink:#f2f7f3;--mute:#9dbfae;--gold:#e0c377;--gold2:#c8a552;--g:#2f6f5a;
+--wm:"NotoAr","Noto Sans Arabic",Tahoma,sans-serif; /* خط اسم التطبيق «مذياع القرآن» - أي ظهور للاسم يستخدمه */
 --sh:0 6px 18px rgba(0,0,0,.32)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -47,10 +48,10 @@ header{padding:22px 16px 8px}
 .lg{width:104px;height:104px;flex:0 0 auto;display:block}
 .wm{display:block}
 #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:spfade .45s ease 1.2s forwards;pointer-events:none}
-#splash .spw{margin:0;font-family:"NotoAr","Noto Sans Arabic",Tahoma,sans-serif;font-weight:700;font-size:56px;line-height:1;color:var(--gold);padding-bottom:6px}
+#splash .spw{margin:0;font-family:var(--wm);font-weight:700;font-size:56px;line-height:1;color:var(--gold);padding-bottom:6px}
 #splash .sps{margin:0;font-size:13.5px;color:var(--mute)}
 @keyframes spfade{to{opacity:0;visibility:hidden}}
-header h1{margin:0;font-family:"NotoAr","Noto Sans Arabic",Tahoma,sans-serif;font-weight:700;font-size:34px;line-height:1.02;color:var(--gold);padding:0}
+header h1{margin:0;font-family:var(--wm);font-weight:700;font-size:34px;line-height:1.02;color:var(--gold);padding:0}
 header p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
 header p.sub{margin:0;font-size:14px;color:#c3d9cd;line-height:1.35}
 .subwrap{width:fit-content;max-width:100%;text-align:center}
@@ -454,7 +455,7 @@ function cardFont(){if(fntP)return fntP;
  fntP=Promise.all([
   new FontFace('QCard','url(fonts/scheherazade-ar.woff2)').load(),
   new FontFace('QCard','url(fonts/scheherazade-latin.woff2)',{unicodeRange:'U+0000-00FF'}).load()
- ]).then(fs=>{fs.forEach(f=>document.fonts.add(f))}).catch(e=>{fntP=null;throw e});
+ ]).then(fs=>{fs.forEach(f=>document.fonts.add(f));return document.fonts.load('700 50px "NotoAr","Noto Sans Arabic",Tahoma,sans-serif')}).catch(e=>{fntP=null;throw e});
  return fntP}
 async function qSurah(n){if(QTX[n])return QTX[n];
  const r=await fetch('quran/'+String(n).padStart(3,'0')+'.json');
@@ -488,7 +489,7 @@ async function ayahCanvas(sn,an,rec){
  rrect(x,50,50,W-100,H-100,22);x.strokeStyle='rgba(224,195,119,.2)';x.lineWidth=1.5;x.stroke();
  if(LOGO&&LOGO.naturalWidth)x.drawImage(LOGO,W/2-50,74,100,100);
  x.textAlign='center';x.textBaseline='alphabetic';x.direction='rtl';
- x.fillStyle='#e0c377';x.font='400 50px QCard,serif';x.fillText('مذياع القرآن',W/2,232);
+ x.fillStyle='#e0c377';x.font='700 50px "NotoAr","Noto Sans Arabic",Tahoma,sans-serif';x.fillText('مذياع القرآن',W/2,232);
  x.strokeStyle='rgba(224,195,119,.45)';x.lineWidth=1.5;
  [[-152,-50],[50,152]].forEach(function(v){x.beginPath();x.moveTo(W/2+v[0],270);x.lineTo(W/2+v[1],270);x.stroke()});
  star8(x,W/2,270,13,'#e0c377',.95);
