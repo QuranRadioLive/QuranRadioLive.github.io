@@ -27,6 +27,37 @@
 | 15 | الشيخ محمد محمود الطبلاوي | `avatars/tablawi.jpg` | صورة مقدمة من صاحب التطبيق | — | — | — |
 | 16 | الشيخ محمود علي البنا | `avatars/banna.jpg` | صورة مقدمة من صاحب التطبيق | — | — | — |
 
+| 17 | الشيخ مشاري راشد العفاسي | `avatars/afasy.jpg` | استخدام حر محفوظ الحقوق | Copyrighted free use | quranic.ru | https://commons.wikimedia.org/wiki/File:Мишари_Рашид.jpg |
+| 18 | الشيخ أحمد الحواشي | `avatars/alhawashi.jpg` | رخصة المشاع الإبداعي | CC BY-SA 2.0 | aiman_titi | https://commons.wikimedia.org/wiki/File:Alhawashi.jpg |
+| 19 | الشيخ أحمد خليل شاهين | `avatars/shaheen.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Ahmad1khaled | https://commons.wikimedia.org/wiki/File:أحمد_خليل_شاهين.jpg |
+| 20 | الشيخ أحمد بن طالب بن حميد | `avatars/binhameed.jpg` | ملكية عامة | CC0 | SirAbdulbarr | https://commons.wikimedia.org/wiki/File:أحمد_بن_طالب_بن_حميد.jpg |
+| 21 | الشيخ أحمد نعينع | `avatars/nauina.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | NeinaaQari | https://commons.wikimedia.org/wiki/File:DrAhmedNeinaa.jpg |
+| 22 | الشيخ الزين محمد أحمد | `avatars/zain.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Hammam haom | https://commons.wikimedia.org/wiki/File:الزين_محمد_أحمد.png |
+| 23 | الشيخ العيون الكوشي | `avatars/koshi.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Hamdaouiabde | https://commons.wikimedia.org/wiki/File:صورة_للقارئ_الشيخ_العيون_الكوشي.jpeg |
+| 24 | الشيخ بدر التركي | `avatars/bader.jpg` | ملكية عامة | CC0 | Abo.ibrahim0 | https://commons.wikimedia.org/wiki/File:Photo_of_badr_al-turki_in_2023.jpg |
+| 25 | الشيخ بندر بليلة | `avatars/balilah.jpg` | رخصة المشاع الإبداعي | CC BY-SA 3.0 | محبين يحيى الزعبي | https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg |
+| 26 | الشيخ خالد المهنا | `avatars/mohana.jpg` | رخصة المشاع الإبداعي | CC BY 4.0 | Lectures from Al-Masjid Al-Haram | https://commons.wikimedia.org/wiki/File:Khalid_al-Muhanna.png |
+| 27 | الشيخ شيرزاد عبدالرحمن طاهر | `avatars/shirazad.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Sherzaad1 | https://commons.wikimedia.org/wiki/File:الشيخ_المقرئ_شيرزاد_عبدالرحمن_طاهر_الأمين_العام_لمجمع_القران_الكريم_بالشارقة.jpg |
+| 28 | الشيخ عادل الكلباني | `avatars/kalbani.jpg` | رخصة المشاع الإبداعي | CC BY-SA 3.0 | I3bdulghani | https://commons.wikimedia.org/wiki/File:Kalbani.jpg |
+| 29 | الشيخ عادل ريان | `avatars/rayyan.jpg` | رخصة المشاع الإبداعي | CC BY-SA 3.0 | أبو عبيد الحضرمي | https://commons.wikimedia.org/wiki/File:الشيخ_عادل_ريان_2013-11-02_16-56.jpg |
+| 30 | الشيخ عبدالبارئ الثبيتي | `avatars/tubayti.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | غير معروف | https://commons.wikimedia.org/wiki/File:Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet's_Mosque_Medina.jpg |
+| 31 | الشيخ عبدالرشيد صوفي | `avatars/soufi.jpg` | ملكية عامة | Public domain | Abdul Rachid Soufi | https://commons.wikimedia.org/wiki/File:Abdul-Rachid_Soufi.png |
+| 32 | الشيخ عبدالعزيز الأحمد | `avatars/azizahmad.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Ayman dhū alghiná | https://commons.wikimedia.org/wiki/File:صورة_شخصية_عبد_العزيز_الأحمد.jpg |
+| 33 | الشيخ عبدالله البعيجان | `avatars/buajan.jpg` | ملكية عامة | CC0 | ثورة صرمان 2025 | https://commons.wikimedia.org/wiki/File:Abdullah_Al-Baijan.jpg |
+| 34 | الشيخ عبدالله المطرود | `avatars/mattrod.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | غير معروف | https://commons.wikimedia.org/wiki/File:Abdullah_Al_Matroud.jpg |
+| 35 | الشيخ عبدالله عواد الجهني | `avatars/johany.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | الشيخ هيثم الدخين | https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png |
+| 36 | الشيخ عبدالمحسن القاسم | `avatars/qasim.jpg` | ملكية عامة | CC0 | IbrahimRuzi | https://commons.wikimedia.org/wiki/File:الشيخ_عبدالمحسن_القاسم.jpg |
+| 37 | الشيخ علي بن عبدالرحمن الحذيفي | `avatars/huthaifi.jpg` | رخصة المشاع الإبداعي | CC BY 3.0 | غير معروف | https://commons.wikimedia.org/wiki/File:Ali_al-Hudhayfi.jpg |
+| 38 | الشيخ علي جابر | `avatars/jaber.jpg` | ملكية عامة | CC0 | Engalali9 | https://commons.wikimedia.org/wiki/File:الشيخ_علي_جابر.png |
+| 39 | الشيخ عماد زهير حافظ | `avatars/hafez.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | ESABOM | https://commons.wikimedia.org/wiki/File:الشيخ_عماد_زهير_حافظ.jpg |
+| 40 | الشيخ محمد جبريل | `avatars/jibreel.jpg` | رخصة المشاع الإبداعي | CC BY 3.0 | Alhidaya Croydon | https://commons.wikimedia.org/wiki/File:Qari_Muhammad_Jebril,_Ramadan_2019.png |
+| 41 | الشيخ مصطفى إسماعيل | `avatars/mustafaismail.jpg` | ملكية عامة | Public domain | غير معروف | https://commons.wikimedia.org/wiki/File:الشيخ_مصطفى_إسماعيل_(02)_(cropped).jpg |
+| 42 | الشيخ هزاع البلوشي | `avatars/balushi.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | Hazza Al Balushi official team | https://commons.wikimedia.org/wiki/File:Hazza_Al_Balushi_portrait.jpg |
+| 43 | الشيخ عبدالهادي أحمد كناكري | `avatars/kanakeri.jpg` | رخصة المشاع الإبداعي | CC BY-SA 4.0 | غير معروف | https://commons.wikimedia.org/wiki/File:Kanakery.tif |
+
+| 44 | الشيخ شعبان عبد العزيز الصياد | `avatars/sayyad.jpg` | صورة مقدمة من صاحب التطبيق | — | — | — |
+| 45 | الشيخ أحمد خضر الطرابلسي | `avatars/tarabulsi2.jpg` | صورة مقدمة من صاحب التطبيق | — | — | — |
+
 ## تفصيل بالمصدر
 
 ### علم مصر
@@ -140,6 +171,207 @@
 ## مصادر البث الصوتي
 
 المصادر والحقوق: لا يستضيف هذا التطبيق أي صوت، وإنما يبث مباشرة من مصادره: إذاعات القراء والتسجيلات وإذاعة القرآن الكريم السعودية من قائمة mp3quran.net؛ وإذاعة القرآن الكريم من القاهرة تُبث عبر مصدر احتياطي مُدرج في دلائل عامة وغير مؤكد رسميًا، مع البث الرسمي من الهيئة الوطنية للإعلام (misrquran.gov.eg) كبديل؛ وقناة السنة النبوية (بث تلفزيوني يُسمع كصوت) من رابط منشور في قوائم عامة وليس من موقع الهيئة الرسمي؛ والمصحف المعلم للشيخ الحصري (تعليم الصغار) من أرشيف الإنترنت (archive.org)، وهو تسجيل رفعه أحد المستخدمين وليس مصدرًا رسميًا. جميع الحقوق لأصحابها.
+
+### الشيخ مشاري راشد العفاسي
+- الملف داخل المشروع: `avatars/afasy.jpg`
+- الرخصة: استخدام حر محفوظ الحقوق (Copyrighted free use)
+- المصوّر أو الجهة: quranic.ru
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Мишари_Рашид.jpg
+- اسم الملف على كومنز: `Мишари Рашид.jpg`
+
+### الشيخ أحمد الحواشي
+- الملف داخل المشروع: `avatars/alhawashi.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 2.0)
+- المصوّر أو الجهة: aiman_titi
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Alhawashi.jpg
+- اسم الملف على كومنز: `Alhawashi.jpg`
+
+### الشيخ أحمد خليل شاهين
+- الملف داخل المشروع: `avatars/shaheen.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Ahmad1khaled
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:أحمد_خليل_شاهين.jpg
+- اسم الملف على كومنز: `أحمد خليل شاهين.jpg`
+
+### الشيخ أحمد بن طالب بن حميد
+- الملف داخل المشروع: `avatars/binhameed.jpg`
+- الرخصة: ملكية عامة (CC0)
+- المصوّر أو الجهة: SirAbdulbarr
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:أحمد_بن_طالب_بن_حميد.jpg
+- اسم الملف على كومنز: `أحمد بن طالب بن حميد.jpg`
+
+### الشيخ أحمد نعينع
+- الملف داخل المشروع: `avatars/nauina.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: NeinaaQari
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:DrAhmedNeinaa.jpg
+- اسم الملف على كومنز: `DrAhmedNeinaa.jpg`
+
+### الشيخ الزين محمد أحمد
+- الملف داخل المشروع: `avatars/zain.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Hammam haom
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الزين_محمد_أحمد.png
+- اسم الملف على كومنز: `الزين محمد أحمد.png`
+
+### الشيخ العيون الكوشي
+- الملف داخل المشروع: `avatars/koshi.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Hamdaouiabde
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:صورة_للقارئ_الشيخ_العيون_الكوشي.jpeg
+- اسم الملف على كومنز: `صورة للقارئ الشيخ العيون الكوشي.jpeg`
+
+### الشيخ بدر التركي
+- الملف داخل المشروع: `avatars/bader.jpg`
+- الرخصة: ملكية عامة (CC0)
+- المصوّر أو الجهة: Abo.ibrahim0
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Photo_of_badr_al-turki_in_2023.jpg
+- اسم الملف على كومنز: `Photo of badr al-turki in 2023.jpg`
+
+### الشيخ بندر بليلة
+- الملف داخل المشروع: `avatars/balilah.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 3.0)
+- المصوّر أو الجهة: محبين يحيى الزعبي
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg
+- اسم الملف على كومنز: `Bandar Baleela.jpg`
+
+### الشيخ خالد المهنا
+- الملف داخل المشروع: `avatars/mohana.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY 4.0)
+- المصوّر أو الجهة: Lectures from Al-Masjid Al-Haram
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Khalid_al-Muhanna.png
+- اسم الملف على كومنز: `Khalid al-Muhanna.png`
+
+### الشيخ شيرزاد عبدالرحمن طاهر
+- الملف داخل المشروع: `avatars/shirazad.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Sherzaad1
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_المقرئ_شيرزاد_عبدالرحمن_طاهر_الأمين_العام_لمجمع_القران_الكريم_بالشارقة.jpg
+- اسم الملف على كومنز: `الشيخ المقرئ شيرزاد عبدالرحمن طاهر الأمين العام لمجمع القران الكريم بالشارقة.jpg`
+
+### الشيخ عادل الكلباني
+- الملف داخل المشروع: `avatars/kalbani.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 3.0)
+- المصوّر أو الجهة: I3bdulghani
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Kalbani.jpg
+- اسم الملف على كومنز: `Kalbani.jpg`
+
+### الشيخ عادل ريان
+- الملف داخل المشروع: `avatars/rayyan.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 3.0)
+- المصوّر أو الجهة: أبو عبيد الحضرمي
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_عادل_ريان_2013-11-02_16-56.jpg
+- اسم الملف على كومنز: `الشيخ عادل ريان 2013-11-02 16-56.jpg`
+
+### الشيخ عبدالبارئ الثبيتي
+- الملف داخل المشروع: `avatars/tubayti.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: غير معروف
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet's_Mosque_Medina.jpg
+- اسم الملف على كومنز: `Abdulbari ath-Thubaity delivering sermon at Prophet's Mosque Medina.jpg`
+
+### الشيخ عبدالرشيد صوفي
+- الملف داخل المشروع: `avatars/soufi.jpg`
+- الرخصة: ملكية عامة (Public domain)
+- المصوّر أو الجهة: Abdul Rachid Soufi
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Abdul-Rachid_Soufi.png
+- اسم الملف على كومنز: `Abdul-Rachid Soufi.png`
+
+### الشيخ عبدالعزيز الأحمد
+- الملف داخل المشروع: `avatars/azizahmad.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Ayman dhū alghiná
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:صورة_شخصية_عبد_العزيز_الأحمد.jpg
+- اسم الملف على كومنز: `صورة شخصية عبد العزيز الأحمد.jpg`
+
+### الشيخ عبدالله البعيجان
+- الملف داخل المشروع: `avatars/buajan.jpg`
+- الرخصة: ملكية عامة (CC0)
+- المصوّر أو الجهة: ثورة صرمان 2025
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Abdullah_Al-Baijan.jpg
+- اسم الملف على كومنز: `Abdullah Al-Baijan.jpg`
+
+### الشيخ عبدالله المطرود
+- الملف داخل المشروع: `avatars/mattrod.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: غير معروف
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Abdullah_Al_Matroud.jpg
+- اسم الملف على كومنز: `Abdullah Al Matroud.jpg`
+
+### الشيخ عبدالله عواد الجهني
+- الملف داخل المشروع: `avatars/johany.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: الشيخ هيثم الدخين
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png
+- اسم الملف على كومنز: `Abdullah Al Juhany (Cropped).png`
+
+### الشيخ عبدالمحسن القاسم
+- الملف داخل المشروع: `avatars/qasim.jpg`
+- الرخصة: ملكية عامة (CC0)
+- المصوّر أو الجهة: IbrahimRuzi
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_عبدالمحسن_القاسم.jpg
+- اسم الملف على كومنز: `الشيخ عبدالمحسن القاسم.jpg`
+
+### الشيخ علي بن عبدالرحمن الحذيفي
+- الملف داخل المشروع: `avatars/huthaifi.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY 3.0)
+- المصوّر أو الجهة: غير معروف
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Ali_al-Hudhayfi.jpg
+- اسم الملف على كومنز: `Ali al-Hudhayfi.jpg`
+
+### الشيخ علي جابر
+- الملف داخل المشروع: `avatars/jaber.jpg`
+- الرخصة: ملكية عامة (CC0)
+- المصوّر أو الجهة: Engalali9
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_علي_جابر.png
+- اسم الملف على كومنز: `الشيخ علي جابر.png`
+
+### الشيخ عماد زهير حافظ
+- الملف داخل المشروع: `avatars/hafez.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: ESABOM
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_عماد_زهير_حافظ.jpg
+- اسم الملف على كومنز: `الشيخ عماد زهير حافظ.jpg`
+
+### الشيخ محمد جبريل
+- الملف داخل المشروع: `avatars/jibreel.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY 3.0)
+- المصوّر أو الجهة: Alhidaya Croydon
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Qari_Muhammad_Jebril,_Ramadan_2019.png
+- اسم الملف على كومنز: `Qari Muhammad Jebril, Ramadan 2019.png`
+
+### الشيخ مصطفى إسماعيل
+- الملف داخل المشروع: `avatars/mustafaismail.jpg`
+- الرخصة: ملكية عامة (Public domain)
+- المصوّر أو الجهة: غير معروف
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:الشيخ_مصطفى_إسماعيل_(02)_(cropped).jpg
+- اسم الملف على كومنز: `الشيخ مصطفى إسماعيل (02) (cropped).jpg`
+
+### الشيخ هزاع البلوشي
+- الملف داخل المشروع: `avatars/balushi.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: Hazza Al Balushi official team
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Hazza_Al_Balushi_portrait.jpg
+- اسم الملف على كومنز: `Hazza Al Balushi portrait.jpg`
+
+### الشيخ عبدالهادي أحمد كناكري
+- الملف داخل المشروع: `avatars/kanakeri.jpg`
+- الرخصة: رخصة المشاع الإبداعي (CC BY-SA 4.0)
+- المصوّر أو الجهة: غير معروف
+- صفحة المصدر على ويكيميديا كومنز: https://commons.wikimedia.org/wiki/File:Kanakery.tif
+- اسم الملف على كومنز: `Kanakery.tif`
+
+### الشيخ شعبان عبد العزيز الصياد
+- الملف داخل المشروع: `avatars/sayyad.jpg`
+- المصدر: صورة مقدمة من صاحب التطبيق.
+- الرخصة: لا يوجد ادعاء رخصة. الصورة مقدمة من صاحب التطبيق ولا تُنسب لأي موقع أو مصوّر.
+- لا يوجد رابط خارجي لهذه الصورة.
+
+### الشيخ أحمد خضر الطرابلسي
+- الملف داخل المشروع: `avatars/tarabulsi2.jpg`
+- المصدر: صورة مقدمة من صاحب التطبيق.
+- الرخصة: لا يوجد ادعاء رخصة. الصورة مقدمة من صاحب التطبيق ولا تُنسب لأي موقع أو مصوّر.
+- لا يوجد رابط خارجي لهذه الصورة.
 
 ## نص القرآن الكريم (بطاقة مشاركة الآية)
 
