@@ -234,7 +234,7 @@ header p.sub2 i:last-of-type{left:7px}
 <dialog id="dlg"><h3 id="dt">شارك التطبيق</h3><p id="dmsg" style="display:none;font-size:17px;text-align:right;background:var(--g2);border-radius:12px;padding:10px 12px;margin:0 0 10px"></p><div id="qr"></div><p id="url" style="word-break:break-all;font-size:14px"></p><p id="dtag" style="display:none;font-size:15px;color:var(--mute);margin:4px 0 0">بدون إعلانات، مجاني، يشتغل على الأندرويد والآيفون</p><button id="nat">مشاركة</button><button id="cp">نسخ الرابط</button><button id="cpm" style="display:none">نسخ الرسالة</button><button id="cl">إغلاق</button></dialog>
 <div id="drive"><button class="x" id="dx">إغلاق</button><div class="dn" id="dname"></div><button id="dpp">تشغيل</button><div class="r"><button class="s" id="dprev">السابقة</button><button class="s" id="dnext">التالية</button></div></div>
 <div id="toast" role="status" aria-live="polite" style="display:none"></div>
-<audio id="a" preload="none"></audio>
+<audio id="a" preload="auto"></audio>
 <!--
   Attribution note (kept out of the visible UI on Ahmed's request, Dec 15 2026):
   every station's source credit lives in data.js in the "src" field of its entry, and the
@@ -317,30 +317,28 @@ const DBG=[];function dlog(){const e=a.error;DBG.push(new Date().toLocaleTimeStr
 function dshow(){let d=document.getElementById('dbgp');if(!d){d=document.createElement('pre');d.id='dbgp';d.style.cssText='position:fixed;top:0;left:0;right:0;max-height:70vh;overflow:auto;margin:0;padding:10px;background:#111;color:#9f9;font:11px/1.5 monospace;direction:ltr;text-align:left;z-index:99;white-space:pre-wrap';d.onclick=()=>{d.style.display='none'};document.body.appendChild(d)}d.style.display='block';d.textContent='DEBUG (tap to close)\n'+navigator.userAgent+'\nonline='+navigator.onLine+' hls='+(window.Hls&&Hls.isSupported())+'\n'+(DBG.join('\n')||'no errors yet')}
 if(/[?&]debug=1/.test(location.search))setTimeout(dshow,500);
 (function(){let t=null;const h=document.querySelector('h1');if(!h)return;const st=()=>{t=setTimeout(dshow,1500)},en=()=>clearTimeout(t);h.addEventListener('touchstart',st,{passive:true});h.addEventListener('touchend',en);h.addEventListener('mousedown',st);h.addEventListener('mouseup',en)})();
-let lastFail=0;function fail(){if(!cur)return;dlog();const nw=Date.now();if(nw-lastFail<800)return;lastFail=nw;clearTimeout(failT);clearTimeout(stallT);
+let lastFail=0;function fail(){if(!cur||!wantPlay)return;dlog();const nw=Date.now();if(nw-lastFail<800)return;lastFail=nw;clearTimeout(failT);clearTimeout(stallT);
  const c=document.querySelector('#c-'+cur.id+' .ctl');
- const note=t=>{toast(t,true);if(c){let e=c.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';c.appendChild(e)}c.style.display='block';e.textContent=t;if(/غير متاحة الآن\. جرّب/.test(t)){const b=document.createElement('button');b.textContent='إعادة المحاولة';b.style.cssText='margin:6px 8px;padding:8px 14px;font:inherit;border-radius:10px;border:1px solid #2e6e57;background:#fff;color:#2e6e57';b.onclick=ev=>{ev.stopPropagation();retryNow()};e.appendChild(b)}}};
- if(cur.type!=='surah'&&ai<slist(cur).length-1){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),600);return}
- if(tries<1){tries++;ai=0;note('انقطع البث، جارٍ إعادة المحاولة...');failT=setTimeout(()=>{if(cur.type==='surah')setS(idx);else play(cur,1)},1500);return}
- tries=0;
- if(skips<3){skips++;note('هذه الإذاعة غير متاحة الآن، جارٍ الانتقال إلى التالية...');failT=setTimeout(()=>{if(cur.type==='surah')setS((idx+1)%cur.list.length);else dstep(1)},2500)}
- else{skips=0;note('هذه الإذاعة غير متاحة الآن. جرّب إذاعة أخرى.')}}
+ const note=t=>{toast(t,true);if(c){let e=c.querySelector('.err');if(!e){e=document.createElement('div');e.className='err';c.appendChild(e)}c.style.display='block';e.textContent=t;if(/غير متاحة الآن\. جرّب|اضغط «إعادة المحاولة»/.test(t)){const b=document.createElement('button');b.textContent='إعادة المحاولة';b.style.cssText='margin:6px 8px;padding:8px 14px;font:inherit;border-radius:10px;border:1px solid #2e6e57;background:#fff;color:#2e6e57';b.onclick=ev=>{ev.stopPropagation();retryNow()};e.appendChild(b)}}};
+ if(cur.type!=='surah'&&ai<slist(cur).length-1){ai++;note('جارٍ تجربة مصدر بديل لنفس الإذاعة...');failT=setTimeout(()=>play(cur,1),1500);return}
+ if(tries<2){tries++;ai=0;note('انقطع البث، جارٍ إعادة المحاولة...');failT=setTimeout(()=>{if(cur.type==='surah')setS(idx);else play(cur,1)},2500);return}
+ tries=0;wantPlay=false;note('انقطع البث. اضغط «إعادة المحاولة».')}
 a.addEventListener('playing',()=>{tries=0;skips=0;clearTimeout(stallT);clearTimeout(failT);$('toast').style.display='none';const e=document.querySelector('.err');if(e)e.remove()});
-a.addEventListener('waiting',()=>{clearTimeout(stallT);const w=(cur&&(cur.type==='surah'||isHls((slist(cur)[ai]||''))))?15000:8000;stallT=setTimeout(()=>{if(cur&&!a.paused&&a.readyState<3)fail()},w)});
+a.addEventListener('waiting',()=>{clearTimeout(stallT);const w=(cur&&(cur.type==='surah'||isHls((slist(cur)[ai]||''))))?25000:20000;stallT=setTimeout(()=>{if(cur&&!a.paused&&a.readyState<3)fail()},w)});
 a.addEventListener('canplay',()=>clearTimeout(stallT));
-function retryNow(){tries=0;skips=0;ai=0;if(cur){if(cur.type==='surah')setS(idx);else play(cur,1)}}
-let wantPlay=false;let lastT=-1,lastAdv=Date.now(),rl=0,lvl=0;
-setInterval(()=>{if(!cur||!wantPlay)return;const t=a.currentTime;
- if(t!==lastT){lastT=t;lastAdv=Date.now();if(!a.paused&&a.readyState>=3){rl=0;lvl=0;const e=document.querySelector('.err');if(e)e.remove()}return}
- const st=Date.now()-lastAdv;
- if(a.paused&&st>3000&&!a.ended){go();return}
- if(st>10000&&lvl===0){lvl=1;toast('انقطع البث، جارٍ الاستئناف...');dwl('stall1');if(hls){try{hls.recoverMediaError();hls.startLoad()}catch(e){}}go()}
- if(st>(isHls((cur&&slist(cur)[ai])||'')?20000:12000)){lastAdv=Date.now();lvl=0;
-  if(rl<12){rl++;toast('جارٍ إعادة الاتصال بالبث...');dwl('reload'+rl);
+function retryNow(){tries=0;skips=0;ai=0;userPaused=false;wantPlay=true;rl=0;lvl=0;lastAdv=Date.now();if(cur){if(cur.type==='surah')setS(idx);else play(cur,1)}}
+let wantPlay=false,userPaused=false,sysTries=0,sysT=null;let lastT=-1,lastAdv=Date.now(),rl=0,lvl=0;
+function tick(){const t=a.currentTime;if(t!==lastT){lastT=t;lastAdv=Date.now();if(!a.paused&&a.readyState>=3){rl=0;lvl=0;const e=document.querySelector('.err');if(e)e.remove()}}}
+a.addEventListener('timeupdate',tick);a.addEventListener('progress',tick);a.addEventListener('playing',tick);a.addEventListener('canplay',tick);
+function recover(){if(!cur||!wantPlay||userPaused)return;const st=Date.now()-lastAdv;
+ if(a.paused&&!a.ended&&st>3000){go();return}
+ if(st>15000&&lvl===0){lvl=1;toast('انقطع البث، جارٍ الاستئناف...');dwl('stall1');if(hls){try{hls.recoverMediaError();hls.startLoad()}catch(e){}}go()}
+ if(st>25000){lastAdv=Date.now();lvl=0;
+  if(rl<10){rl++;toast('جارٍ إعادة الاتصال بالبث...');dwl('reload'+rl);
    if(cur.type==='surah'){const pos=a.currentTime;setS(idx);a.addEventListener('loadedmetadata',()=>{try{a.currentTime=pos}catch(e){}},{once:true})}
    else{const n=Math.max(1,slist(cur).length);ai=(rl-1)%n;play(cur,1)}}
-  else{wantPlay=false;toast('تعذر استئناف البث. اضغط تشغيل أو جرّب إذاعة أخرى.',true)}}
-},1000);
+  else{wantPlay=false;toast('تعذر استئناف البث. اضغط تشغيل أو جرّب إذاعة أخرى.',true)}}}
+setInterval(recover,1000);
 function dwl(m){DBG.push(new Date().toLocaleTimeString('en-GB')+' | '+(cur?cur.id:'-')+' | watchdog '+m+' | rs='+a.readyState+' ns='+a.networkState);if(DBG.length>40)DBG.shift()}
 function go(){wantPlay=true;return a.play().catch(e=>{if(cur&&e&&e.name!=='AbortError'&&e.name!=='NotAllowedError')fail()})}
 function surl(s,i){const n=s.list[i];return (s.map&&s.map[String(n)])||s.base+String(n).padStart(3,'0')+'.mp3'}
@@ -360,19 +358,19 @@ function play(s,re){if(!re)ai=0;lastAdv=Date.now();lastT=-1;if(!re){rl=0;lvl=0}
    if(d.details===Hls.ErrorDetails.MANIFEST_LOAD_ERROR||d.details===Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT||d.details===Hls.ErrorDetails.MANIFEST_PARSING_ERROR){fail();return}
    if(hr<2){hr++;try{if(d.type===Hls.ErrorTypes.MEDIA_ERROR)hls.recoverMediaError();else hls.startLoad();return}catch(e){}}
    fail()})}else a.src=su;
- title();go();clearTimeout(stallT);const sw_=(s.type==='surah'||isHls(su))?14000:8000;stallT=setTimeout(()=>{if(cur===s&&!a.paused&&a.readyState<3)fail()},sw_)}
+ title();go();clearTimeout(stallT);const sw_=(s.type==='surah'||isHls(su))?25000:20000;stallT=setTimeout(()=>{if(cur===s&&!a.paused&&a.readyState<3)fail()},sw_)}
 function addPick(t){const s=cur,p=document.createElement('div');p.className='pick';p.innerHTML='<select></select><button>التالية</button>';const se=p.querySelector('select');s.list.forEach((n,k)=>{const o=document.createElement('option');o.value=k;o.textContent=n+'. '+SURAHS[n-1];se.appendChild(o)});se.value=idx;se.onchange=()=>setS(+se.value);p.querySelector('button').onclick=()=>setS((idx+1)%s.list.length);t.appendChild(p)}
-function toggle(){a.paused?go():(wantPlay=false,a.pause())}
+function toggle(){a.paused?(userPaused=false,go()):(userPaused=true,wantPlay=false,clearTimeout(sysT),a.pause())}
 $('pb').onclick=()=>{if(!cur){const l=byId(ls.get('qr-last'))||ALL[0];play(l)}else toggle()};
-a.onplay=()=>{$('pb').innerHTML=PAUSE;$('pb').setAttribute('aria-label','إيقاف');ui(true);st();if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing'};
-a.onpause=()=>{if(!a.ended)wantPlay=false;$('pb').innerHTML=PLAY;$('pb').setAttribute('aria-label','تشغيل');ui(false);st();if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused'};
+a.onplay=()=>{userPaused=false;wantPlay=true;sysTries=0;clearTimeout(sysT);$('pb').innerHTML=PAUSE;$('pb').setAttribute('aria-label','إيقاف');ui(true);st();if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing'};
+a.onpause=()=>{$('pb').innerHTML=PLAY;$('pb').setAttribute('aria-label','تشغيل');ui(false);st();if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused';if(!a.ended&&!userPaused&&wantPlay){clearTimeout(sysT);sysT=setTimeout(()=>{if(sysTries<3&&!userPaused&&wantPlay&&a.paused&&cur){sysTries++;go()}},1500)}};
 a.onerror=()=>{if(cur)fail()};
 a.onended=()=>{if(cur&&cur.type==='surah')setS((idx+1)%cur.list.length);else if(cur){wantPlay=true;play(cur,1)}};
 function st(){const x=$('stx'),d=$('st');if(!x)return;const on=!!cur&&!a.paused;x.textContent=!cur?'جاهز للتشغيل':(cur.type==='surah'?cur.n:(on?'بث مباشر \u2022 يعمل الآن':'متوقف'));d.classList.toggle('on',on)}
 function ui(p){if(!cur)return;const c=$('c-'+cur.id);if(!c)return;c.querySelector('.pp').innerHTML=p?PAUSE:PLAY;c.querySelector('.ic').innerHTML=(p&&!(cur.img&&window.IMGS))?'<i class="eq"><u></u><u></u><u></u></i>':ico(cur)}
 $('vol').oninput=e=>a.volume=e.target.value;
 function meta(){if(!('mediaSession'in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:cur.type==='surah'?'سورة '+SURAHS[cur.list[idx]-1]:cur.n,artist:cur.type==='surah'?cur.n:'مذياع القرآن',album:cur.src,artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
- const m=navigator.mediaSession;m.setActionHandler('play',()=>go());m.setActionHandler('pause',()=>{wantPlay=false;a.pause()});
+ const m=navigator.mediaSession;m.setActionHandler('play',()=>go());m.setActionHandler('pause',()=>{userPaused=true;wantPlay=false;clearTimeout(sysT);a.pause()});
  const nx=cur.type==='surah'?()=>setS((idx+1)%cur.list.length):null,pv=cur.type==='surah'?()=>setS((idx-1+cur.list.length)%cur.list.length):null;
  try{m.setActionHandler('nexttrack',nx);m.setActionHandler('previoustrack',pv)}catch(e){}}
 function showCont(){const l=byId(ls.get('qr-last'));const b=$('cont');if(l){b.style.display='';b.textContent='متابعة: '+l.n;b.onclick=()=>{play(l);$('c-'+l.id).scrollIntoView({block:'center'})}}}
