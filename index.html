@@ -211,6 +211,22 @@ header p.sub2 i:last-of-type{left:7px}
 .pick{flex-wrap:wrap}
 .pick button.sh{background:none;border:1px solid var(--line2);color:var(--gold)}
 #drive .dtm{font-size:15px;color:var(--gold);text-align:center;margin-top:-4px;min-height:18px}
+/* ===== مفضلة وآخر ما سمعت + بحث السور (المرحلة ٢) ===== */
+.fv{flex:0 0 30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin-inline-end:2px}
+.fv.on{color:var(--gold);border-color:var(--line2);background:rgba(224,195,119,.14)}
+.card .main{gap:6px}
+.card .sm{flex:0 0 30px;height:30px}
+/* ===== الآن / التالي على إذاعة القرآن الكريم من القاهرة ===== */
+#sch{display:none;background:linear-gradient(160deg,#15473a,#0f3329);border:1px solid var(--line2);border-radius:18px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--sh);cursor:pointer}
+#sch.on{display:block}
+#sch .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gold);margin:0 0 8px}
+#sch .hd svg{flex:0 0 auto}
+#sch .rw{display:flex;align-items:flex-start;gap:8px;margin:0 0 6px;min-height:26px}
+#sch .k{flex:0 0 auto;font-size:12px;font-weight:700;color:#0a221a;background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:8px;padding:3px 8px;margin-top:1px}
+#sch .rw.nx .k{background:none;border:1px solid var(--line2);color:var(--gold)}
+#sch .nm{flex:1;min-width:0}
+#sch .nm>span{display:block;white-space:normal;font-size:15px;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+#sch .tm{flex:0 0 auto;font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -219,10 +235,15 @@ header p.sub2 i:last-of-type{left:7px}
 <header><div class="brand"><div class="tx"><h1>مذياع القرآن</h1><div class="subwrap"><p class="sub">إذاعات القرآن الكريم بث مباشر</p><p class="sub2"><i></i>بث قرآني متواصل .. بدون إعلانات<i></i></p></div></div><img class="lg" src="logo.svg" alt="شعار تطبيق مذياع القرآن" width="104" height="104"></div></header>
 <main>
 
-<div class="sbox"><svg class="mag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input id="q" type="search" placeholder="ابحث عن إذاعة أو قارئ..." aria-label="بحث" autocomplete="off"></div>
+<div class="sbox"><svg class="mag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input id="q" type="search" placeholder="ابحث عن إذاعة أو قارئ أو سورة..." aria-label="بحث" autocomplete="off"></div>
 <div class="lst" id="lst" aria-live="polite"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v5.6l4.2 2.5.9-1.6-3.1-1.9V7z"/></svg><span id="lstT"></span></div>
 <nav id="chips" aria-label="الأقسام"></nav>
 <div id="start" class="start" style="display:none"></div>
+<div id="sch" role="button" tabindex="0" aria-label="الآن والتالي على إذاعة القرآن الكريم من القاهرة">
+<div class="hd"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v5.6l4.2 2.5.9-1.6-3.1-1.9V7z"/></svg><span>إذاعة القرآن الكريم من القاهرة</span></div>
+<div class="rw"><span class="k">الآن</span><span class="nm"><span id="schNow">…</span></span><span class="tm" id="schNowT"></span></div>
+<div class="rw nx"><span class="k">التالي</span><span class="nm"><span id="schNext">…</span></span><span class="tm" id="schNextT"></span></div>
+</div>
 
 
 <div id="list"></div>
@@ -319,21 +340,56 @@ const ico=s=>{const m=(s.img&&window.IMGS)?IMGS[s.img]:null;return m?'<img src="
 const ini=s=>{const w=s.n.replace(/^(إذاعة|الشيخ|القارئ|الدكتور|الأستاذ)\s+/,'').replace(/^(ال)/,'').trim();return (s.type==='hls')?'۞':(w[0]||'۞')};
 const SN={"محمود خليل الحصري - تعليم الصغار (المصحف المعلم)": "الحصري - تعليم الصغار", "الشيخ عبد الباسط عبد الصمد - المصحف المجود": "عبد الباسط - المجود", "الشيخ عبد الباسط عبد الصمد - المصحف المرتل": "عبد الباسط - المرتل", "إذاعة القرآن الكريم من المملكة العربية السعودية": "القرآن الكريم - السعودية", "محمد صديق المنشاوي - الختمة المرتلة الجديدة": "المنشاوي - الختمة الجديدة", "إذاعة محمود خليل الحصري - حفص عن عاصم": "الحصري - حفص عن عاصم", "محمد صديق المنشاوي - المصحف المجود": "المنشاوي - المجود", "قناة السنة النبوية السعودية (صوت البث)": "السنة النبوية", "إذاعة محمود علي البنا - المصحف المجود": "البنا - المجود", "محمود خليل الحصري - المصحف المجود": "الحصري - المجود", "إذاعة محمود علي البنا - حفص عن عاصم": "البنا - حفص عن عاصم", "إذاعة محمد الطبلاوي - حفص عن عاصم": "الطبلاوي - حفص عن عاصم", "محمد عبدالحكيم سعيد العبدالله (1)": "العبدالله (1)", "محمد عبدالحكيم سعيد العبدالله (2)": "العبدالله (2)", "عبدالباسط عبدالصمد - رواية ورش": "عبد الباسط - ورش", "محمود خليل الحصري - رواية ورش": "الحصري - ورش", "محمد الطبلاوي - المصحف المجود": "الطبلاوي - المجود", "المختصر في تفسير القرآن الكريم": "المختصر في التفسير", "صور من حياة الصحابة والتابعين": "حياة الصحابة والتابعين", "الشيخ شعبان عبد العزيز الصياد": "شعبان الصياد", "مفتاح السلطني - رواية الدوري": "السلطني - الدوري", "إذاعة القرآن الكريم من القاهرة": "القرآن الكريم - القاهرة", "سورة البقرة بأصوات عدة قراء": "سورة البقرة - عدة قراء", "إذاعة محمد صديق المنشاوي": "المنشاوي", "تلاوات متنوعة لمختلف القراء": "تلاوات متنوعة", "علي بن عبدالرحمن الحذيفي": "علي الحذيفي", "المختصر في السيرة النبوية": "المختصر في السيرة", "الخلاصة من تفسير الطبري": "تفسير الطبري", "ترجمة معاني القرآن - الإنجليزية": "الترجمة - الإنجليزية", "ترجمة معاني القرآن - الفرنسية": "الترجمة - الفرنسية", "ترجمة معاني القرآن - الأردية": "الترجمة - الأردية", "ترجمة معاني القرآن - الإسبانية": "الترجمة - الإسبانية", "ترجمة معاني القرآن - التركية": "الترجمة - التركية", "ترجمة معاني القرآن - الألمانية": "الترجمة - الألمانية", "ترجمة معاني القرآن - الفارسية": "الترجمة - الفارسية", "ترجمة معاني القرآن - الروسية": "الترجمة - الروسية", "ترجمة معاني القرآن - الصينية": "الترجمة - الصينية"};
 function mk(s){const c=document.createElement('div');c.className='card';c.id='c-'+s.id;
-  c.innerHTML='<div class="main" role="button" tabindex="0"><span class="ic"></span><span class="tx"><b class="nm"></b><small class="mt"></small></span><button class="sm" aria-label="مشاركة رابط هذه الإذاعة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.6a3 3 0 0 0 0-3.2l6.7-3.6A3 3 0 1 0 15 5a3 3 0 0 0 .1.8L8.4 9.4a3 3 0 1 0 0 5.2l6.7 3.6A3 3 0 1 0 18 16z"/></svg></button><span class="pp"></span></div><div class="ctl" style="display:none"></div>';c.querySelector('.pp').innerHTML=PLAY;
+  c.innerHTML='<div class="main" role="button" tabindex="0"><span class="ic"></span><span class="tx"><b class="nm"></b><small class="mt"></small></span><button class="fv" aria-label="المفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.00 0.70 L13.80 7.66 L19.99 4.01 L16.34 10.20 L23.30 12.00 L16.34 13.80 L19.99 19.99 L13.80 16.34 L12.00 23.30 L10.20 16.34 L4.01 19.99 L7.66 13.80 L0.70 12.00 L7.66 10.20 L4.01 4.01 L10.20 7.66Z"/></svg></button><button class="sm" aria-label="مشاركة رابط هذه الإذاعة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2L8.9 13.6a3 3 0 0 0 0-3.2l6.7-3.6A3 3 0 1 0 15 5a3 3 0 0 0 .1.8L8.4 9.4a3 3 0 1 0 0 5.2l6.7 3.6A3 3 0 1 0 18 16z"/></svg></button><span class="pp"></span></div><div class="ctl" style="display:none"></div>';c.querySelector('.pp').innerHTML=PLAY;
   const _st=s.n.replace(/^(الشيخ|إذاعة|أذاعة)\s+/,''),_sh=SN[s.n]||_st;c.querySelector('.nm').textContent=_sh;c.querySelector('.mt').textContent=(_sh===s.n||_sh===_st)?(s.type==='hls'?'بث مباشر رسمي':s.d):s.n;
   const ic=c.querySelector('.ic');ic.innerHTML=ico(s);const _m=(s.img&&window.IMGS)?IMGS[s.img]:null;if(_m&&_m.fit==='contain')ic.classList.add('fl');ic.style.setProperty('--av',avc(s.n));
-  const m=c.querySelector('.main');m.onclick=ev=>{if(ev.target.closest('.sm')){share(s);return}sel(s)};
+  const fb=c.querySelector('.fv'),isF=favs().indexOf(s.id)>=0;fb.classList.toggle('on',isF);fb.setAttribute('aria-pressed',isF?'true':'false');
+  fb.onclick=ev=>{ev.stopPropagation();toggleFav(s.id)};
+  const m=c.querySelector('.main');m.onclick=ev=>{if(ev.target.closest('.sm')){share(s);return}if(ev.target.closest('.fv'))return;sel(s)};
   m.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(s)}};
   if(cur===s){c.classList.add('on')}
   return c}
 let spy=null;function spyInit(){if(spy)spy.disconnect();const secs=[...L.querySelectorAll('section')],ch=$('chips');if(!secs.length)return;spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=secs.indexOf(e.target);[...ch.children].forEach((b,i)=>b.classList.toggle('act',i===k))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>spy.observe(s));[...ch.children].forEach((b,i)=>b.classList.toggle('act',i===0))}
 const norm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ال/g,'').toLowerCase();
+/* ===== المفضلة وآخر ما سمعت ===== */
+const favs=()=>{try{return JSON.parse(ls.get('qr-fav')||'[]')}catch(e){return[]}};
+const recent=()=>{try{return JSON.parse(ls.get('qr-recent')||'[]')}catch(e){return[]}};
+function pushRecent(id){const a=recent().filter(x=>x!==id);a.unshift(id);ls.set('qr-recent',JSON.stringify(a.slice(0,6)))}
+function toggleFav(id){const a=favs(),i=a.indexOf(id);if(i<0)a.unshift(id);else a.splice(i,1);ls.set('qr-fav',JSON.stringify(a));render();toast(i<0?'أضيفت إلى المفضلة':'أزيلت من المفضلة')}
+/* ===== بحث السور ===== */
+function surahHits(q){
+ const d=/^[0-9\u0660-\u0669]+$/.test(q),n=d?+q.replace(/[\u0660-\u0669]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)):0,out=[];
+ SURAHS.forEach((nm,i)=>{if((d&&n===i+1)||(!d&&norm(nm).includes(q)))out.push(i+1)});
+ return out.slice(0,15)}
+function surahStation(sn){
+ const last=byId(ls.get('qr-surah-st'));
+ if(last&&last.type==='surah'&&last.list.indexOf(sn)>=0)return last;
+ const d=byId('minshawi-new-murattal');
+ if(d&&d.type==='surah'&&d.list.indexOf(sn)>=0)return d;
+ return ALL.find(x=>x.type==='surah'&&x.list.indexOf(sn)>=0)||d}
+function playSurah(sn){const st=surahStation(sn);if(!st)return;const k=st.list.indexOf(sn);play(st,0,k>=0?k:0);
+ const c=$('c-'+st.id);if(c)c.scrollIntoView({block:'center'})}
+function mkS(sn){const c=document.createElement('div');c.className='card';const st=surahStation(sn);
+ c.innerHTML='<div class="main" role="button" tabindex="0"><span class="ic">۞</span><span class="tx"><b class="nm"></b><small class="mt"></small></span><span class="pp">'+PLAY+'</span></div><div class="ctl" style="display:none"></div>';
+ c.querySelector('.nm').textContent='سورة '+SURAHS[sn-1];
+ c.querySelector('.mt').textContent='تشغيل على '+(SN[st.n]||st.n);
+ c.querySelector('.ic').style.setProperty('--av','#245a49');
+ const m=c.querySelector('.main');m.onclick=()=>playSurah(sn);
+ m.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();playSurah(sn)}};
+ return c}
 function render(){
  const q=norm($('q').value.trim()),az=$('azs').checked;L.innerHTML='';
+ const out=[];
+ if(q){const hits=surahHits(q);if(hits.length)out.push({t:'السور',su:hits})}
+ else{const f=favs().map(byId).filter(Boolean);if(f.length)out.push({t:'المفضلة',s:f});
+  const r=recent().map(byId).filter(Boolean);if(r.length)out.push({t:'آخر ما سمعت',s:r})}
  SECTIONS.forEach(sec=>{let arr=sec.s.filter(s=>!q||norm(s.n).includes(q));if(!arr.length)return;
   if(az&&sec.id!=='allrec')arr=[...arr].sort((x,y)=>x.n.replace(/^(إذاعة|الشيخ)\s+/,'').localeCompare(y.n.replace(/^(إذاعة|الشيخ)\s+/,''),'ar'));
-  const e=document.createElement('section');e.dataset.t=sec.t;e.innerHTML='<h2><span class="si">'+STAR+'</span><span class="ht"></span></h2><div class="grid"></div>';e.querySelector('.ht').textContent=sec.t;const g=e.querySelector('.grid');
-  arr.forEach(s=>g.appendChild(mk(s)));L.appendChild(e)});
+  out.push({t:sec.t,s:arr})});
+ out.forEach(sec=>{const e=document.createElement('section');e.dataset.t=sec.t;
+  e.innerHTML='<h2><span class="si">'+STAR+'</span><span class="ht"></span></h2><div class="grid"></div>';e.querySelector('.ht').textContent=sec.t;const g=e.querySelector('.grid');
+  if(sec.su)sec.su.forEach(n=>g.appendChild(mkS(n)));else sec.s.forEach(s=>g.appendChild(mk(s)));
+  L.appendChild(e)});
  const ch=$('chips');ch.innerHTML='';[...L.querySelectorAll('section')].forEach(sc=>{const b=document.createElement('button');b.textContent=sc.dataset.t;b.onclick=()=>sc.scrollIntoView({behavior:'smooth',block:'start'});ch.appendChild(b)});ch.style.display=ch.children.length>1?'flex':'none';spyInit();
  if(!L.children.length)L.innerHTML='<p class="note">لا توجد نتائج.</p>';
  if(cur){const c=$('c-'+cur.id);if(c){const t=c.querySelector('.ctl');t.style.display=cur.type==='surah'?'block':'none';t.innerHTML='';c.dataset.source=cur.src;if(cur.type==='surah'){addPick(t)}ui(!a.paused)}}
@@ -405,12 +461,13 @@ function go(){wantPlay=true;return a.play().catch(e=>{if(cur&&e&&e.name!=='Abort
 function surl(s,i){const n=s.list[i];return (s.map&&s.map[String(n)])||s.base+String(n).padStart(3,'0')+'.mp3'}
 function setS(i){idx=i;a.src=surl(cur,i);const so=document.querySelector('#c-'+cur.id+' select');if(so)so.value=i;title();go()}
 function title(){const nm=cur.type==='surah'?'سورة '+SURAHS[cur.list[idx]-1]:cur.n;st();$('now').textContent=nm;const sl=$('srcl');sl.textContent='';sl.dataset.source=cur.src;meta()}
-function play(s,re){if(!re){ai=0;slpClear()}lastAdv=Date.now();lastT=-1;if(!re){rl=0;lvl=0}
- document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');const t=c.querySelector('.ctl');t.style.display='none';t.innerHTML=''});
- cur=s;const c=$('c-'+s.id);if(!c){render();}const c2=$('c-'+s.id);c2.classList.add('on');const t=c2.querySelector('.ctl');t.style.display=s.type==='surah'?'block':'none';t.innerHTML='';c2.dataset.source=s.src;
+function play(s,re,si){if(!re){ai=0;slpClear();pushRecent(s.id);if(s.type==='surah')ls.set('qr-surah-st',s.id)}lastAdv=Date.now();lastT=-1;if(!re){rl=0;lvl=0}
+ document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');const t=c.querySelector('.ctl');if(t){t.style.display='none';t.innerHTML=''}});
+ cur=s;let c2=$('c-'+s.id),t=null;if(!c2){$('q').value='';render();c2=$('c-'+s.id)}
+ if(c2){c2.classList.add('on');t=c2.querySelector('.ctl');if(t){t.style.display=s.type==='surah'?'block':'none';t.innerHTML=''}c2.dataset.source=s.src}
  if(hls){hls.destroy();hls=null}
  ls.set('qr-last',s.id);showCont();$('start').style.display='none';
- if(s.type==='surah'){addPick(t);setS(0);return}
+ if(s.type==='surah'){if(t)addPick(t);setS(si||0);return}
  const SL=slist(s),su=SL[ai]||SL[0]||s.url;
  if(isHls(su)&&window.Hls&&Hls.isSupported()){hls=new Hls({startLevel:0,capLevelToPlayerSize:true,maxBufferLength:40,maxMaxBufferLength:80,backBufferLength:30,manifestLoadingMaxRetry:2,manifestLoadingRetryDelay:700,levelLoadingMaxRetry:4,fragLoadingMaxRetry:6});let hr=0;
   hls.on(Hls.Events.MANIFEST_PARSED,()=>{try{if(hls.levels&&hls.levels.length>1)hls.autoLevelCapping=0}catch(e){}});
@@ -438,6 +495,58 @@ function meta(){if(!('mediaSession'in navigator))return;navigator.mediaSession.m
  try{m.setActionHandler('nexttrack',nx);m.setActionHandler('previoustrack',pv)}catch(e){}}
 function showCont(){const l=byId(ls.get('qr-last'));const b=$('cont');if(l){b.style.display='';b.textContent='متابعة: '+l.n;b.onclick=()=>{play(l);$('c-'+l.id).scrollIntoView({block:'center'})}}}
 render();showCont();
+
+/* ===== الآن / التالي — جدول إذاعة القرآن الكريم من القاهرة ===== */
+/* المصدر: واجهة الإذاعة الرسمية https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay
+   (نفس البيانات اللي بتعرضها صفحتها الرسمية misrquran.gov.eg في «يعرض الآن»). بتتقرأ كل يوم وبتتخزن محليًا. */
+const SCH_API='https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay';
+let schList=null,schDay='';
+const t2m=t=>{const m=/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec((t||'').trim());if(!m)return null;let h=+m[1]%12;const mi=+m[2];const ap=(m[3]||'').toUpperCase();if(ap==='PM')h+=12;return h*60+mi};
+const cairoDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const cairoMin=()=>{const a=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');return (+a[0]%24)*60+(+a[1])};
+const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60,ap=h<12?'ص':'م';let hh=h%12;if(hh===0)hh=12;return arD(hh)+':'+arD(String(mi).padStart(2,'0'))+' '+ap};
+function schBuild(items){
+ let add=0,prev=-1;const out=[];
+ (items||[]).forEach(it=>{
+  const f=t2m(it.fromTime),t=t2m(it.toTime);
+  if(f==null||t==null||!it.title)return;
+  let a=f+add;if(a<prev-1){add+=1440;a=f+add}
+  let b=t+add;if(b<=a)b+=1440;
+  out.push({s:a,e:b,n:String(it.title).trim()});prev=a});
+ return out}
+function schPaint(){
+ const box=$('sch');if(!box)return;
+ if(!schList||!schList.length){box.classList.remove('on');return}
+ const now=cairoMin();
+ let i=-1;
+ schList.forEach((x,k)=>{if(x.s<=now)i=k});
+ if(i<0)schList.forEach((x,k)=>{if(x.s<=now+1440)i=k});
+ if(i<0){box.classList.remove('on');return}
+ const c=schList[i],n=schList[i+1]||schList[0];
+ $('schNow').textContent=c.n;
+ $('schNowT').textContent='حتى '+fmtT(c.e);
+ $('schNext').textContent=n.n;
+ $('schNextT').textContent=fmtT(n.s);
+ box.classList.add('on')}
+async function schLoad(){
+ const d=cairoDay(),key='qr-sch-'+d;
+ if(schDay===d&&schList){schPaint();return}
+ try{
+  const raw=ls.get(key);
+  if(raw){schList=JSON.parse(raw);schDay=d;schPaint();return}
+  const r=await fetch(SCH_API,{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+  if(!r.ok)throw new Error('sch');
+  const j=await r.json();
+  const list=schBuild(j&&j.data);
+  if(!list.length)throw new Error('empty');
+  schList=list;schDay=d;
+  try{ls.set(key,JSON.stringify(list))}catch(e){}
+  schPaint();
+ }catch(e){const box=$('sch');if(box)box.classList.remove('on')}}
+if($('sch')){$('sch').onclick=()=>{const st=byId('egypt');if(st){play(st);const c=$('c-egypt');if(c)c.scrollIntoView({block:'center'})}};
+ $('sch').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();$('sch').click()}}}
+schLoad();setInterval(schPaint,60000);setInterval(schLoad,1800000);
+
 
 const link=s=>baseUrl()+'?s='+s.id+'&src=share';
 const shareMsg=()=>'مذياع القرآن: إذاعات القرآن الكريم بث مباشر لإذاعة القرآن الكريم من القاهرة وإذاعة السعودية، وتلاوات بأصوات كبار القراء. بدون إعلانات، مجاني، يشتغل على الأندرويد والآيفون. انشرها تؤجر بإذن الله، فالدال على الخير كفاعله: '+baseUrl()+'?src=share';

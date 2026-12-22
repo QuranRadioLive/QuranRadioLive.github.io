@@ -16,3 +16,16 @@ Sleep timer + share-ayah image (Phase 1, Dec 2026):
 - Share ayah as image: only on surah stations (type:"surah"), where the app knows the surah. The card is drawn on a canvas (no library) at 1080 px wide, deep green + gold, Scheherazade New (fonts/scheherazade-ar.woff2 + -latin), logo, app name, surah name + ayah number, the ayah in Uthmani script, the reciter, and the app link; JPEG q0.93 (~80-120 KB). Shared through the Web Share API with a file when the browser supports it (WhatsApp etc.), otherwise downloaded. The ayah number is chosen by the user in the dialog: the audio streams carry no ayah metadata, so the app never guesses which ayah is playing.
 - Quran text: quran/001.json ... 114.json, one file per surah (array of ayah strings, index 0 = ayah 1), fetched lazily and then served from the service worker cache. Source: Tanzil Uthmani 1.1, see quran/LICENSE-TANZIL.txt (CC BY 3.0, attribution and the tanzil.net link are shown in the share dialog). Tanzil includes the basmala at the start of the first verse of every surah; the app hides that prefix when showing verse 1 (surah 1 keeps it because there it is verse 1). The stored text is untouched.
 - Service worker cache bumped to quran-radio-v42.
+
+المرحلة ٢ (ديسمبر ٢٠٢٦): الآن/التالي، بحث واحد، المفضلة وآخر ما سمعت
+- «الآن / التالي» في الرئيسية لإذاعة القرآن الكريم من القاهرة: المصدر واجهة الإذاعة الرسمية
+  POST https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay (نفس بيانات «يعرض الآن» في misrquran.gov.eg)،
+  وترجع جدول اليوم كامل (fromTime/toTime/title). تُقرأ مرة كل يوم وتُخزَّن في localStorage باسم qr-sch-YYYY-MM-DD
+  (يوم القاهرة)، وتُعاد كل ٣٠ دقيقة، والوقت يُحسب بتوقيت القاهرة مهما كان توقيت المستخدم. لو الطلب فشل أو رجع فاضي
+  الكارت يختفي تمامًا، ومفيش أي برنامج مُخترع. لو مفيش فقرة مطابقة للحظة الحالية (فاصل دقيقة بين فقرتين) بيعرض
+  آخر فقرة بدأت. الضغط على الكارت بيشغّل إذاعة القاهرة.
+  ملاحظة: إذاعة القرآن الكريم السعودية مفيش لها جدول منشور متاح؛ مفيش كارت لها.
+- خانة بحث واحدة: أسماء القراء والإذاعات + أسماء السور (وبالرقم كمان). نتائج السور بتظهر أول حاجة في قسم «السور»
+  والضغط عليها بيشغّل السورة على آخر محطة سور استُخدمت، وإلا على «المنشاوي - الختمة الجديدة».
+- «المفضلة» (نجمة على كل بطاقة، localStorage qr-fav) و«آخر ما سمعت» (آخر ٦ محطات، localStorage qr-recent)
+  بيظهروا كأقسام أول ما تفتح التطبيق، وبيفضلوا محفوظين بعد إغلاقه.
