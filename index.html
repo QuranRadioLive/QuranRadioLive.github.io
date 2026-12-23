@@ -356,14 +356,10 @@ header p.sub2 i:last-of-type{left:7px}
 #mq .txtmode .qtx{margin:0 0 9px;font-size:22px;line-height:1.98;text-align:justify}
 #mq .txtmode .an{font-size:.74em;color:#a8792c;white-space:nowrap;padding:0 .06em}
 #mq .txtmode .pn{margin-top:10px;text-align:center;font-family:"NotoAr",Tahoma,sans-serif;font-size:11.5px;color:#8a7444}
-#mq .stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e7e1d3;touch-action:none;overflow:hidden}
-#mq .stage.dark{background:#0d0f12}
-#mq .frame{position:relative;padding:2px;border-radius:8px;background:linear-gradient(180deg,#dcc07a,#b08d43 55%,#8a6a2c);box-shadow:0 14px 34px rgba(0,0,0,.38)}
-#mq .pad{background:#fff;border-radius:6px;padding:10px;height:100%;box-sizing:border-box}
-#mq .stage.dark .pad{background:#0d0f12}
-#mq .frame::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.35);border-radius:8px;pointer-events:none}
-#mq .frame::after{content:"";position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
-#mq .pagebox{position:relative;overflow:hidden;background:#fff;border-radius:3px;perspective:1500px}
+#mq .stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e7e1d3;touch-action:none;overflow:hidden}#mq .stage.dark{background:#0d0f12}
+#mq .hsp{flex:1;min-width:0}
+#mq .pagebox{position:relative;overflow:hidden;background:#fff;border-radius:2px;perspective:1500px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#mq .stage.dark .pagebox{background:#0d0f12;box-shadow:0 12px 30px rgba(0,0,0,.6)}
 #mq .pagebox img.pl{position:absolute;display:block;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none}
 #mq .pagebox .front{transform-origin:100% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;z-index:2}
 #mq .pagebox .back{z-index:1;opacity:0}
@@ -377,6 +373,7 @@ header p.sub2 i:last-of-type{left:7px}
 #mqj .fl{display:block;text-align:right;font-size:12.5px;color:var(--mute);margin:0 0 10px}
 #mqj select,#mqj input{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;padding:9px 10px;border-radius:12px;border:1px solid var(--line2);background:#0e2f24;color:var(--ink)}
 #mqj .bt{display:flex;gap:8px;margin:0 0 8px}
+#mqj .kh{margin:0 0 10px;text-align:center;font-size:12.5px;color:var(--gold)}
 #mqj .bt button{flex:1;margin:0}
 #mqj .bt .pri{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-color:var(--gold);font-weight:700}
 #mqj .lic{font-size:11px;color:var(--mute);line-height:1.7;text-align:right;margin:0}
@@ -493,13 +490,13 @@ body.mqo{overflow:hidden}
 <div id="mq" aria-hidden="true">
 <div class="bar">
 <button id="mqBack" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="hd2"><b id="mqSur">المصحف</b><span id="mqInf">الرسم العثماني</span></div>
+<div class="hsp"></div>
 <div class="tools"><button id="mqNight" type="button" aria-label="الوضع الليلي"></button><button id="mqMark" type="button" aria-label="حساب الصفحة"></button></div>
 </div>
-<div class="pgw"><div class="txtmode" id="mqTxt" hidden></div><div class="pg" id="mqPg"><div class="stage" id="mqStage"><div class="frame" id="mqFrame"><div class="pad"><div class="pagebox" id="mqBox"><img id="mqPgBack" class="pl back" alt="" aria-hidden="true"><img id="mqImg" class="pl front" alt="صفحة من مصحف المدينة" draggable="false"><div class="shade" id="mqShade" aria-hidden="true"></div></div></div></div><div class="ldr" id="mqLdr">جارٍ تحميل الصفحة…</div></div></div></div>
+<div class="pgw"><div class="txtmode" id="mqTxt" hidden></div><div class="pg" id="mqPg"><div class="stage" id="mqStage"><div class="pagebox" id="mqBox"><img id="mqPgBack" class="pl back" alt="" aria-hidden="true"><img id="mqImg" class="pl front" alt="صفحة من مصحف المدينة" draggable="false"><div class="shade" id="mqShade" aria-hidden="true"></div></div><div class="ldr" id="mqLdr">جارٍ تحميل الصفحة…</div></div></div></div>
 <div class="nav">
 <button id="mqPrev" type="button">السابقة ›</button>
-<button class="ct" id="mqNo" type="button">صفحة ١</button>
+<button class="ct" id="mqNo" type="button">انتقال</button>
 <button id="mqNext" type="button">‹ التالية</button>
 </div>
 </div>
@@ -507,8 +504,9 @@ body.mqo{overflow:hidden}
 <label class="fl">سورة<select id="mqjS" aria-label="سورة"></select></label>
 <label class="fl">صفحة<input id="mqjP" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"></label>
 <div class="bt"><button class="pri" id="mqjGo" type="button">انتقال</button><button id="mqjC" type="button">إغلاق</button></div>
+<p class="kh" id="mqjK"></p>
 <button id="mqTxtBtn" type="button" style="width:100%;margin:0 0 8px">عرض نصي بدل الصور</button>
-<p class="lic">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف · ٦٠٤ صفحة كما في المطبوع.</p></dialog>
+<p class="lic">صفحات مصحف المدينة النبوية — النسخة الرقمية الرسمية لمجمع الملك فهد لطباعة المصحف الشريف، رُسمت عندنا من ملفات المتجهات · ٦٠٤ صفحة كما في المطبوع.</p></dialog>
 <div id="drive"><button class="x" id="dx">إغلاق</button><div class="dn" id="dname"></div><div class="dtm" id="dtm"></div><button id="dpp">تشغيل</button><div class="r"><button class="s" id="dprev">السابقة</button><button class="s" id="dnext">التالية</button></div></div>
 <div id="toast" role="status" aria-live="polite" style="display:none"></div>
 <audio id="a" preload="auto"></audio>
@@ -1146,8 +1144,7 @@ load();setInterval(()=>{if(PT&&document.visibilityState!=='hidden')paint()},3000
 (function(){try{
 const O=$('mq');if(!O)return;
 const KP='qr-mp',KT='qr-mqt';
-const BASE='https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main/';
-const FALL='https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main/';
+const BASE='quran/pages/';
 const MOON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.6 14.4A8.7 8.7 0 0 1 9.6 3.4a8.7 8.7 0 1 0 11 11z"/></svg>';
 const SUN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg>';
@@ -1175,26 +1172,18 @@ function setMode(m){try{ls.set(KM,m);const t=$('mqTxt'),st=$('mqStage'),b=$('mqT
  if(m==='t'){if(st)st.style.display='none';if(t)t.hidden=false;if(b)b.textContent='عرض الصور'}
  else{if(st)st.style.display='';if(t){t.hidden=true;t.innerHTML=''}if(b)b.textContent='عرض نصي بدل الصور'}
  }catch(e){}}
-let PGB=null,PGBP=null,flip=null,animating=false;
+let flip=null,animating=false;
 const isDay=()=>ls.get(KT)!=='n';
 const th=()=>isDay()?'light':'dark';
-const pageUrl=p=>BASE+th()+'/p'+p+'.png';
-const fbUrl=p=>FALL+th()+'/p'+p+'.png';
+const pageUrl=p=>BASE+th()+'/'+('00'+p).slice(-3)+'.webp';
 const CAN3D=(function(){try{return !!(window.CSS&&CSS.supports&&CSS.supports('transform-style','preserve-3d'))}catch(e){return false}})();
-function pgbLoad(){if(PGB)return Promise.resolve(PGB);if(PGBP)return PGBP;
- PGBP=fetch('quran/pagebox.json').then(r=>r.ok?r.json():{}).then(d=>{PGB=d;return d}).catch(()=>{PGB={};return PGB});return PGBP}
-function box(p){return (PGB&&PGB[p])||[43,275,1038,1870]}
-function fitBox(p){try{const st=$('mqStage'),fr=$('mqFrame'),bx=$('mqBox');if(!st||!bx)return;
- const bb=box(p);const cw=bb[2]-bb[0],ch=bb[3]-bb[1];
- const R=st.getBoundingClientRect();const outer=4,CH=24;
- const aw=Math.max(80,R.width-outer*2),ah=Math.max(80,R.height-outer*2);
- const maxW=Math.max(60,aw-CH),maxH=Math.max(60,ah-CH);
- const ar=cw/ch;let w=maxW,h=w/ar;if(h>maxH){h=maxH;w=h*ar}
- fr.style.width=(w+CH)+'px';fr.style.height=(h+CH)+'px';
+function fitBox(p){try{const st=$('mqStage'),bx=$('mqBox');if(!st||!bx)return;
+ const R=st.getBoundingClientRect();
+ const aw=Math.max(80,R.width-10),ah=Math.max(80,R.height-10);
+ const ar=1080/1544;let w=aw,h=w/ar;if(h>ah){h=ah;w=h*ar}
  bx.style.width=w+'px';bx.style.height=h+'px';
  ['mqImg','mqPgBack'].forEach(id=>{const im=$(id);if(!im)return;
-  im.style.width=(1080/cw*100)+'%';im.style.height=(2160/ch*100)+'%';
-  im.style.left=(-bb[0]/cw*100)+'%';im.style.top=(-bb[1]/ch*100)+'%'});
+  im.style.width='100%';im.style.height='100%';im.style.left='0';im.style.top='0'});
 }catch(e){}}
 function applyT(){const im=$('mqImg');if(!im)return;
  im.style.transition=panning?'none':'transform .18s ease-out';
@@ -1206,25 +1195,19 @@ function applyTheme(){const d=isDay();O.classList.toggle('day',d);
  if(curP)setSrc(curP)}
 function setSrc(p){const im=$('mqImg');if(!im)return;
  im.dataset.p=String(p);im.dataset.t=th();
- im.onerror=()=>{if(!fail[p+'|'+th()]){fail[p+'|'+th()]=1;im.src=fbUrl(p)}else{const ld=$('mqLdr');if(ld){ld.hidden=false;ld.textContent='تعذر تحميل الصفحة — تأكد من الاتصال'}}};
+ im.onerror=()=>{const ld=$('mqLdr');if(ld){ld.hidden=false;ld.textContent='تعذر تحميل الصفحة — تأكد من الاتصال'}};
  im.src=pageUrl(p)}
 function navTxt(p){try{const kh=window.KH?KH.read():null;
- $('mqInf').textContent='صفحة '+arD(p)+' من ٦٠٤ · الجزء '+arD(PGS?juzOfPage5(p):1);
- $('mqNo').innerHTML='صفحة '+arD(p)+(kh?('<b>'+arD(kh.pct)+'٪ من ختمتك</b>'):'');
+ const k=$('mqjK');if(k)k.innerHTML=kh?('ختمتك: '+arD(kh.pct)+'٪'):'';
  $('mqPrev').disabled=p<=1;$('mqNext').disabled=p>=NP5;
  const m=$('mqMark');if(m){m.className=(kh&&KH.pageRead(p))?'on':'';m.innerHTML=TICK}}catch(e){}}
-function title(p){try{if(!PGS){$('mqSur').textContent='المصحف';return}
- const names=[];const add=x=>{if(x>=1&&x<=114&&names.indexOf(SURAHS[x-1])<0)names.push(SURAHS[x-1])};
- add(PGS.p[p-1][0]);
- for(let k=0;k<PGS.p.length;k++){const e=PGS.p[k];if(e[1]!==1)continue;if(pageOf5(e[0],1)===p)add(e[0])}
- $('mqSur').textContent=names.length===1?('سورة '+names[0]):(names.join(' · ')||'المصحف')}catch(e){}}
 function preload(p){try{if(p>=1&&p<=NP5){const a=new Image();a.src=pageUrl(p)}}catch(e){}}
 function commit(p){curP=p;ls.set(KP,String(p));resetZoom();
  const f=$('mqImg'),b=$('mqPgBack');
  f.style.transition='none';f.style.transform='rotateY(0deg)';
  f.style.opacity='1';b.style.opacity='0';
  setSrc(p);$('mqLdr').hidden=true;
- title(p);navTxt(p);fitBox(p);
+ navTxt(p);fitBox(p);
  if(txtMode())renderText(p);
  preload(p+1);preload(p-1)}
 function open(p){try{
@@ -1232,7 +1215,7 @@ function open(p){try{
  applyTheme();buildJump();
  const last=parseInt(ls.get(KP)||'1',10)||1;
  setMode(txtMode()?'t':'i');
- Promise.all([pgLoad().catch(()=>null),pgbLoad()]).then(()=>commit(p||last)).catch(()=>commit(p||last));
+ pgLoad().catch(()=>null).then(()=>commit(p||last)).catch(()=>commit(p||last));
 }catch(e){}}
 function close(){try{O.classList.remove('on');O.setAttribute('aria-hidden','true');
  document.body.classList.remove('mqo');paintMq()}catch(e){}}
