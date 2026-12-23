@@ -5,8 +5,7 @@
       "namespace": "android_app",
       "package_name": "io.github.quranradiolive.radio",
       "sha256_cert_fingerprints": [
-        "PLAY_APP_SIGNING_SHA256_FROM_PLAY_CONSOLE",
-        "UPLOAD_KEY_SHA256"
+        "3D:A7:7A:7D:47:46:2F:61:51:87:ED:4A:76:76:37:99:A0:AF:45:31:52:EE:53:F6:4C:D2:92:3E:88:EA:85:07"
       ]
     }
   }
