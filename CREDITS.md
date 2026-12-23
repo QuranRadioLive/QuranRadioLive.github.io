@@ -433,3 +433,7 @@
 - المصدر: مشروع تنزيل — Tanzil Quran Text (Uthmani, Version 1.1)، https://tanzil.net
 - الترخيص: Creative Commons Attribution 3.0. النص في مجلد `quran/` منقول كما هو (مقسم ملفًا لكل سورة)، وإشعار الحقوق الكامل في `quran/LICENSE-TANZIL.txt`، ويظهر اسم المصدر ورابطه داخل نافذة «شارك آية» في التطبيق.
 - خط البطاقة: Scheherazade New (SIL Open Font License 1.1) — `fonts/scheherazade-ar.woff2` و`fonts/scheherazade-latin.woff2`.
+
+## متابعة الختمة (المرحلة ٣)
+
+- عدد آيات كل سورة وتقسيم المصحف إلى ٣٠ جزءًا مبنيان على بيانات «meta» من واجهة alquran.cloud (https://api.alquran.cloud/v1/meta)، ومطابقان لمصحف المدينة (٦٢٣٦ آية، ٣٠ جزءًا). البيانات محفوظة داخل التطبيق نفسه (مصفوفتان صغيرتان في index.html) ولا تُطلب من الشبكة وقت الاستخدام.
