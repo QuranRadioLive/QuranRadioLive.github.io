@@ -203,6 +203,7 @@
   /* المواقيت بتتغيّر لما المدينة تتغيّر — نقرا الكاش من جديد */
   setInterval(function () { if (state.on) { state.times = null; state.timesTomorrow = null; ensureTimes(); } }, 30 * 60 * 1000);
   ensureTimes();
+  if (state.on) registerPush(); /* تجديد الاشتراك على السيرفر كل ما التطبيق يتفتح */
   setInterval(tick, 15000);
   tick();
 
