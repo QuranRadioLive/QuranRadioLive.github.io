@@ -145,6 +145,40 @@
     }
   }
 
+
+  /* ---------- تسجيل الإشعار على السيرفر (worker) عشان التنبيه يوصل والتطبيق مقفول ---------- */
+  var API = 'https://quran-radio-push.quranradiolive.workers.dev';
+  var VK = 'BDWtfCAhF-ww3iQPKPKrnOFcfPxfs3hNOGgb3Xro56gf_bHnlp_SYUHzOJKRxq6JdoP7xJ9S76cpTO9IEGHKyAc';
+  function b64u(s) {
+    var p = '='.repeat((4 - (s.length % 4)) % 4);
+    var raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(raw, function (c) { return c.charCodeAt(0); });
+  }
+  function registerPush() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return Promise.resolve(false);
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VK) });
+      }).then(function (sub) {
+        var L = loc();
+        return fetch(API + '/adhan/subscribe', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ sub: JSON.parse(JSON.stringify(sub)), tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            lat: L.lat, lon: L.lon, method: L.method, city: L.label })
+        }).then(function (r) { window.__adhanPush = r.ok; return r.ok; });
+      });
+    }).catch(function () { window.__adhanPush = false; return false; });
+  }
+  function dropPush() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (!sub) return;
+        return fetch(API + '/adhan/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
+      });
+    }).catch(function () {});
+  }
+
   /* ---------- تشغيل/إطفاء ---------- */
   function enable() {
     var p = ('Notification' in window && Notification.permission === 'default') ? Notification.requestPermission() : Promise.resolve('granted');
@@ -152,13 +186,14 @@
       state.on = true; ls.set('qr-adhan', JSON.stringify({ on: true, city: loc().label }));
       paintBtn();
       ensureTimes();
+      registerPush();
       if ('Notification' in window && Notification.permission === 'denied') {
         if (window.toast) toast('الإشعارات مرفوضة من إعدادات المتصفح — التنبيه هيظهر جوه التطبيق بس');
       } else if (window.toast) toast('هننبّهك وقت الأذان على ' + loc().label);
     });
   }
   function disable() {
-    state.on = false; ls.set('qr-adhan', JSON.stringify({ on: false })); paintBtn();
+    state.on = false; ls.set('qr-adhan', JSON.stringify({ on: false })); paintBtn(); dropPush();
     var c = document.getElementById('adhanCard'); if (c) c.classList.remove('on');
     if (window.toast) toast('تم إيقاف تنبيه الأذان');
   }
