@@ -477,7 +477,7 @@ body.mqo{overflow:hidden}
 <p class="fl2">اختر مدينتك</p>
 <select id="pdCity" aria-label="المدينة"></select>
 <button id="pdGeo" type="button">استخدم موقعي</button>
-<p class="lic">المواقيت من واجهة aladhan.com حسب إحداثيات المكان. لو ضغطت «استخدم موقعي» بيتبعت الموقع التقريبي للخدمة عشان تحسب المواقيت، ومش بيتخزن عندنا على أي سيرفر.</p>
+<p class="lic">المواقيت من واجهة aladhan.com حسب إحداثيات المكان. لو ضغطت «استخدم موقعي» بيتبعت الموقع التقريبي للخدمة عشان تحسب المواقيت. ولو فعّلت «تنبيه الأذان» بيتحفظ مع اشتراك الإشعار مدينة أو إحداثيات تقريبية والمنطقة الزمنية عشان التنبيه يوصل في وقته — التفاصيل في سياسة الخصوصية.</p>
 <button id="pdClose" type="button">إغلاق</button></dialog>
 <dialog id="ad"><h3>شارك آية</h3>
 <p class="surn" id="adSur"></p>
@@ -520,6 +520,7 @@ body.mqo{overflow:hidden}
   its own "المصدر: رواه البخاري" line because there it refers to the hadith reference, not to
   an audio source.
 -->
+<script src="adhan.js" defer></script>
 <script src="data.js"></script><script src="adhkar.js"></script><script src="hls.min.js"></script><script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id),a=$('a');
