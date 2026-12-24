@@ -181,15 +181,27 @@
 
   /* ---------- تشغيل/إطفاء ---------- */
   function enable() {
-    var p = ('Notification' in window && Notification.permission === 'default') ? Notification.requestPermission() : Promise.resolve('granted');
-    Promise.resolve(p).then(function () {
-      state.on = true; ls.set('qr-adhan', JSON.stringify({ on: true, city: loc().label }));
-      paintBtn();
-      ensureTimes();
-      registerPush();
-      if ('Notification' in window && Notification.permission === 'denied') {
-        if (window.toast) toast('الإشعارات مرفوضة من إعدادات المتصفح — التنبيه هيظهر جوه التطبيق بس');
-      } else if (window.toast) toast('هننبّهك وقت الأذان على ' + loc().label);
+    if (!('Notification' in window)) {
+      if (window.toast) toast('متصفحك مش بيدعم الإشعارات — التنبيه مش هيوصلك');
+      return;
+    }
+    var ask = (Notification.permission === 'default') ? Notification.requestPermission() : Promise.resolve(Notification.permission);
+    Promise.resolve(ask).then(function (perm) {
+      if (perm !== 'granted') {
+        if (window.toast) toast('الإشعارات مرفوضة — لازم تسمح بها من إعدادات المتصفح عشان تنبيه الأذان يوصلك');
+        return;
+      }
+      registerPush().then(function (ok) {
+        if (!ok) {
+          if (window.toast) toast('مش قادر أسجّل التنبيه على السيرفر — اتأكد من الإنترنت وحاول تاني');
+          return;
+        }
+        state.on = true;
+        ls.set('qr-adhan', JSON.stringify({ on: true, city: loc().label }));
+        paintBtn();
+        ensureTimes();
+        if (window.toast) toast('تم — هنبعتلك تنبيه الأذان على ' + loc().label);
+      });
     });
   }
   function disable() {
