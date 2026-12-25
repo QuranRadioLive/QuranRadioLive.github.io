@@ -512,3 +512,8 @@
 | 110 | الشيخ يوسف بن نوح أحمد | `avatars/yousef-bin-noah-ahmad.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/99/profile/%D9%8A%D9%88%D8%B3%D9%81-%D9%86%D9%88%D8%AD-%D8%A3%D8%AD%D9%85%D8%AF |
 | 111 | الشيخ موسى بلال | `avatars/mousa-bilal.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/324/profile/%D9%85%D9%88%D8%B3%D9%89-%D8%A8%D9%84%D8%A7%D9%84 |
 | 112 | الشيخ محمد أيوب - تسجيل آخر | `avatars/ayyoub2.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/70/profile/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%88%D8%A8 |
+| 113 | الشيخ نعمة الحسان | `avatars/neamah-alhassan.jpg` | من الويب — غير مخوّلة | — | tilawah.net | https://tilawah.net/authors/naam-alhsan |
+| 114 | الشيخ عبدالعزيز سحيم | `avatars/a-sheim.jpg` | من الويب — غير مخوّلة | — | way2quran.com | https://way2quran.com/ar/reciters/abdul-aziz-shym |
+| 115 | الشيخ عبدالرحمن الشحات | `avatars/a-alshahhat.jpg` | من الويب — غير مخوّلة | — | way2quran.com | https://way2quran.com/ar/reciters/abdul-rahman-al-shahat |
+| 116 | الشيخ ناصر العصفور | `avatars/nasser-alosfor.jpg` | من الويب — غير مخوّلة | — | tilawah.net | https://tilawah.net/authors/nasr-alaasfor |
+| 117 | الشيخ مفتاح السلطني | `avatars/sultani.jpg` | من الويب — غير مخوّلة | — | tvquran.com | https://tvquran.com/ar/scholar/323/profile/%D9%85%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D9%86%D9%8A |
