@@ -112,9 +112,6 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpar
 .pick select{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px;border-radius:12px;border:1px solid var(--line2);background:#0e2f24;color:var(--ink)}
 .pick button{font:inherit;font-size:14px;font-weight:700;border:0;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-radius:12px;padding:0 14px;cursor:pointer}
 .err{color:#ffb4a8;font-size:13px;margin-top:8px}
-a.lk{display:block;background:linear-gradient(180deg,var(--card),#123d2f);border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:9px;color:inherit;text-decoration:none}
-a.lk b{display:block;color:#fff;font-size:16px}
-a.lk small{color:var(--mute);font-size:12.5px}
 .note{font-size:13px;color:var(--mute);line-height:1.9;padding:6px 2px}
 .note a{color:var(--gold)}
 .howto{background:rgba(21,71,54,.45);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:var(--mute)}
@@ -447,9 +444,7 @@ body.mqo{overflow:hidden}
 <ol><li>افتح الموقع في Safari.</li><li>اضغط زر المشاركة (المربع وفيه سهم).</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
 <p class="hint">بعد التثبيت هتلاقي التطبيق على شاشة موبايلك باسم «مذياع القرآن».</p>
 </details>
-<section><h2><span class="si">↗</span>المزيد من المواقع الرسمية</h2>
-<p class="note">روابط تفتح مواقع المصدر الأصلي. لا نبث صوتها داخل التطبيق.</p>
-<div id="links"></div></section>
+
 
 </main>
 <div id="bar"><div class="in">
@@ -620,7 +615,6 @@ let _ft;addEventListener('resize',()=>{clearTimeout(_ft);_ft=setTimeout(fitNames
 $('q').oninput=render;
 $('azs').checked=ls.get('qr-az')==='1';$('azs').onchange=()=>{ls.set('qr-az',$('azs').checked?'1':'0');render()};
 $('auto').checked=ls.get('qr-auto')==='1';$('auto').onchange=()=>ls.set('qr-auto',$('auto').checked?'1':'0');
-LINKS.forEach(l=>{const x=document.createElement('a');x.className='lk';x.href=l.u;x.target='_blank';x.rel='noopener noreferrer';x.innerHTML='<b></b><small></small>';x.querySelector('b').textContent=l.n;x.querySelector('small').textContent=l.d;$('links').appendChild(x)});
 const PLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',STAR='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.00 0.70 L13.80 7.66 L19.99 4.01 L16.34 10.20 L23.30 12.00 L16.34 13.80 L19.99 19.99 L13.80 16.34 L12.00 23.30 L10.20 16.34 L4.01 19.99 L7.66 13.80 L0.70 12.00 L7.66 10.20 L4.01 4.01 L10.20 7.66Z"/></svg>';
 function on(){}
 function sel(s){cur===s?toggle():play(s)}
