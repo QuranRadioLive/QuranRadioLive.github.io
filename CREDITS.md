@@ -1,7 +1,7 @@
 # حقوق الصور
 
 هذا الملف يوثّق مصادر صور القراء والأعلام المستخدمة داخل التطبيق (مجلد `avatars/`).
-كل الصور من ويكيميديا كومنز برخص حرة أو ملكية عامة، ما عدا اثنتي عشرة صورة مقدمة من صاحب التطبيق، مذكورة باسمها وبدون أي رخصة.
+كل الصور من ويكيميديا كومنز برخص حرة أو ملكية عامة، ما عدا الصور المقدمة من صاحب التطبيق والصور المأخوذة من الويب (غير المرخّصة)؛ كلتاهما موثّقة صفًا صفًا في الجدول أدناه.
 
 التعديل الوحيد على الصور: صور القراء مقصوصة إلى مربع حوالين الوجه، والأعلام تُعرض كاملة بدون أي قص (شارة مربعة بحواف دائرية).
 الصور مقصوصة/مصغّرة داخل التطبيق إلى 160×160؛ النسخ الأصلية تبقى على روابط كومنز أدناه بترخيصها الأصلي.
@@ -475,3 +475,23 @@
 | 73 | الشيخ صلاح الهاشم | `avatars/salah-alhashim.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/36/profile/%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D9%87%D8%A7%D8%B4%D9%85 |
 | 74 | الشيخ صلاح بو خاطر | `avatars/slaah-bukhatir.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/37/profile/%D8%B5%D9%84%D8%A7%D8%AD-%D8%A8%D9%88-%D8%AE%D8%A7%D8%B7%D8%B1 |
 | 75 | الشيخ أبو بكر الشاطري | `avatars/shaik-abu-bakr-al-shatri.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://tvquran.com/ar/scholar/32/profile/%D8%A3%D8%A8%D9%88-%D8%A8%D9%83%D8%B1-%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%B1%D9%8A |
+| 76 | الشيخ أحمد الطرابلسي | `avatars/ahmed-altrabulsi.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/4/profile/%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B7%D8%B1%D8%A7%D8%A8%D9%84%D8%B3%D9%8A |
+| 77 | الشيخ أحمد صابر | `avatars/ahmad-saber.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/191/profile/%D8%A3%D8%AD%D9%85%D8%AF-%D8%B5%D8%A7%D8%A8%D8%B1 |
+| 78 | الشيخ جمال شاكر عبدالله | `avatars/jamal-shaker-abdullah.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/17/profile/%D8%AC%D9%85%D8%A7%D9%84-%D8%B4%D8%A7%D9%83%D8%B1 |
+| 79 | الشيخ جمعان العصيمي | `avatars/jamaan-alosaimi.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/205/profile/%D8%AC%D9%85%D8%B9%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B5%D9%8A%D9%85%D9%8A |
+| 80 | الشيخ حاتم فريد الواعر | `avatars/hatem-fareed-alwaer.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/18/profile/%D8%AD%D8%A7%D8%AA%D9%85-%D9%81%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D9%88%D8%A7%D8%B9%D8%B1 |
+| 81 | الشيخ خالد عبدالكافي | `avatars/khalid-abdulkafi.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/23/profile/%D8%AE%D8%A7%D9%84%D8%AF-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A |
+| 82 | الشيخ صابر عبدالحكم | `avatars/saber-abdulhakm.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/207/profile/%D8%B5%D8%A7%D8%A8%D8%B1-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%AD%D9%83%D9%85 |
+| 83 | الشيخ الفاتح محمد الزبير | `avatars/alfateh-alzubair.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/201/profile/%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B2%D8%A8%D9%8A%D8%B1 |
+| 84 | الشيخ عبدالبارئ محمد | `avatars/abdulbari-mohammad.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/190/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%A6-%D9%85%D8%AD%D9%85%D8%AF |
+| 85 | الشيخ عبدالرحمن الماجد | `avatars/abdulrahman-almajed.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/286/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF |
+| 86 | الشيخ عبدالله الخلف | `avatars/abdullah-alkhalaf.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/215/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%AE%D9%84%D9%81 |
+| 87 | الشيخ عبدالله الكندري | `avatars/abdullah-alkandari.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/194/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D9%83%D9%86%D8%AF%D8%B1%D9%8A |
+| 88 | الشيخ عبدالله بصفر | `avatars/abdullah-basfer.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/51/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%A8%D8%B5%D9%81%D8%B1 |
+| 89 | الشيخ عبدالله خياط | `avatars/abdullah-khayyat.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/52/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%AE%D9%8A%D8%A7%D8%B7 |
+| 90 | الشيخ عبدالمحسن الحارثي | `avatars/abdulmohsin-alharthy.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/55/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D8%AD%D8%B3%D9%86-%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A |
+| 91 | الشيخ عبدالمحسن العبيكان | `avatars/abdulmohsin-alobaikan.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/195/profile/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D8%AD%D8%B3%D9%86-%D8%A7%D9%84%D8%B9%D8%A8%D9%8A%D9%83%D8%A7%D9%86 |
+| 92 | الشيخ علي حجاج السويسي | `avatars/ali-hajjaj-alsouasi.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/202/profile/%D8%B9%D9%84%D9%8A-%D8%AD%D8%AC%D8%A7%D8%AC-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D9%8A |
+| 93 | الشيخ عمر القزابري | `avatars/omar-alqazabri.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/62/profile/%D8%B9%D9%85%D8%B1-%D8%A7%D9%84%D9%82%D8%B2%D8%A7%D8%A8%D8%B1%D9%8A |
+| 94 | الشيخ محمد أيوب | `avatars/mohammed-ayyub.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/70/profile/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%88%D8%A8 |
+| 95 | الشيخ محمد اللحيدان | `avatars/mohammed-allohaidan.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/74/profile/%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%84%D8%AD%D9%8A%D8%AF%D8%A7%D9%86 |
