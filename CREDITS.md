@@ -465,3 +465,13 @@
 | الأصل | الملف | المصدر | ملاحظة |
 |---|---|---|---|
 | شعار «مذياع القرآن» الرسمي (wordmark) | `brand/wordmark-approved.jpg` | صاحب التطبيق (٢٥ ديسمبر ٢٠٢٦) | النسخة المعتمدة للأسماء المصوّرة. لا يُعاد رسمه ولا يُستبدل بخط آخر. لا يُستخدم في واجهة التطبيق بدون إذن. |
+| 66 | الشيخ خالد الجليل | `avatars/khalid-aljileel.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/21/profile/%D8%AE%D8%A7%D9%84%D8%AF-%D8%A7%D9%84%D8%AC%D9%84%D9%8A%D9%84 |
+| 67 | الشيخ خالد القحطاني | `avatars/khaled-alqahtani.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://tvquran.com/ar/scholar/22/profile/%D8%AE%D8%A7%D9%84%D8%AF-%D8%A7%D9%84%D9%82%D8%AD%D8%B7%D8%A7%D9%86%D9%8A |
+| 68 | الشيخ خليفة الطنيجي | `avatars/khalifa-altunaiji.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/24/profile/%D8%AE%D9%84%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B7%D9%86%D9%8A%D8%AC%D9%8A |
+| 69 | الشيخ زكي داغستاني | `avatars/zaki-daghistani.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/25/profile/%D8%B2%D9%83%D9%8A-%D8%AF%D8%A7%D8%BA%D8%B3%D8%AA%D8%A7%D9%86%D9%8A |
+| 70 | الشيخ سيد رمضان | `avatars/sayeed-ramadan.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/209/profile/%D8%B3%D9%8A%D8%AF-%D8%B1%D9%85%D8%B6%D8%A7%D9%86 |
+| 71 | الشيخ سهل ياسين | `avatars/sahl-yassin.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://tvquran.com/ar/scholar/31/profile/%D8%B3%D9%87%D9%84-%D9%8A%D8%A7%D8%B3%D9%8A%D9%86 |
+| 72 | الشيخ صالح الهبدان | `avatars/saleh-alhabdan.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/272/profile/%D8%B5%D8%A7%D9%84%D8%AD-%D8%A7%D9%84%D9%87%D8%A8%D8%AF%D8%A7%D9%86 |
+| 73 | الشيخ صلاح الهاشم | `avatars/salah-alhashim.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/36/profile/%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D9%87%D8%A7%D8%B4%D9%85 |
+| 74 | الشيخ صلاح بو خاطر | `avatars/slaah-bukhatir.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://www.tvquran.com/ar/scholar/37/profile/%D8%B5%D9%84%D8%A7%D8%AD-%D8%A8%D9%88-%D8%AE%D8%A7%D8%B7%D8%B1 |
+| 75 | الشيخ أبو بكر الشاطري | `avatars/shaik-abu-bakr-al-shatri.jpg` | من الويب — غير مرخّصة | — | tvquran (صفحة القارئ) | https://tvquran.com/ar/scholar/32/profile/%D8%A3%D8%A8%D9%88-%D8%A8%D9%83%D8%B1-%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%B1%D9%8A |
