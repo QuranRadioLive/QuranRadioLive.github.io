@@ -408,6 +408,23 @@ mask-image:radial-gradient(circle at 50% 50%,#000 50%,rgba(0,0,0,0) 100%);opacit
 #mqj .bt .pri{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-color:var(--gold);font-weight:700}
 #mqj .lic{font-size:11px;color:var(--mute);line-height:1.7;text-align:right;margin:0}
 body.mqo{overflow:hidden}
+/* ===== نبذة القارئ — كروت المشايخ (صفحة التجربة) ===== */
+.bio{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin-top:5px;padding:3px 10px 3px 9px;min-height:26px;border-radius:999px;border:1px solid rgba(224,195,119,.45);background:rgba(224,195,119,.10);color:#e9d79f;font:600 12px/1.4 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bio svg{display:block;opacity:.9}
+.bio:active{background:rgba(224,195,119,.2)}
+.bio:focus-visible{outline:2px solid #e0c377;outline-offset:2px}
+#bioM{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#081f18;color:#fff}
+#bioM[hidden]{display:none}
+#bioM .bioTop{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#0d2b22;border-bottom:1px solid rgba(224,195,119,.25)}
+#bioM .bioTtl{flex:1;min-width:0;font-size:15px;font-weight:700;color:#f4e6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bioM .bioX{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:36px;border-radius:999px;border:1px solid rgba(224,195,119,.45);background:none;color:#e9d79f;font:600 13.5px/1 inherit;cursor:pointer}
+#bioM .bioX svg{display:block}
+#bioM .bioBody{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(14px + env(safe-area-inset-bottom));background:#081f18;display:flex;justify-content:center}
+#bioM .bioImg{display:block;width:100%;max-width:640px;height:auto;background:#0d2b22}
+#bioM .bioMsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#cfe3d8;font-size:14px;padding:24px;text-align:center}
+#bioM .bioMsg[hidden]{display:none}
+#bioM .bioRetry{padding:8px 16px;border-radius:999px;border:1px solid rgba(224,195,119,.5);background:none;color:#e9d79f;font:600 13px/1 inherit;cursor:pointer}
+body.bioOpen{overflow:hidden}
 </style>
 </head>
 <body>
@@ -561,7 +578,7 @@ body.mqo{overflow:hidden}
   an audio source.
 -->
 <script src="adhan.js" defer></script>
-<script src="data.js"></script><script src="adhkar.js"></script><script src="hls.min.js"></script><script src="qrcode.js"></script>
+<script src="data.js"></script><script src="bio.js"></script><script src="adhkar.js"></script><script src="hls.min.js"></script><script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id),a=$('a');
 const ALL=SECTIONS.flatMap(s=>s.s),byId=id=>ALL.find(x=>x.id===id);
@@ -604,6 +621,7 @@ function mk(s){const c=document.createElement('div');c.className='card';c.id='c-
   fb.onclick=ev=>{ev.stopPropagation();toggleFav(s.id)};
   const m=c.querySelector('.main');m.onclick=ev=>{if(ev.target.closest('.sm')){share(s);return}if(ev.target.closest('.fv'))return;sel(s)};
   m.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(s)}};
+  if(window.BIO&&BIO[s.id]){const bb=document.createElement('button');bb.type='button';bb.className='bio';bb.setAttribute('aria-label','نبذة عن '+_sh);bb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM13.4 17h-2.8v-1.5h.7v-3.5h-.7v-1.5h2.1v5h.7z"/></svg><span>نبذة</span>';bb.onclick=ev=>{ev.preventDefault();ev.stopPropagation();openBio(s.id,_sh)};bb.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')ev.stopPropagation()};c.querySelector('.tx').appendChild(bb)}
   if(cur===s){c.classList.add('on')}
   return c}
 let spy=null;function spyInit(){if(spy)spy.disconnect();const secs=[...L.querySelectorAll('section')],ch=$('chips');if(!secs.length)return;spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=secs.indexOf(e.target);[...ch.children].forEach((b,i)=>b.classList.toggle('act',i===k))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>spy.observe(s));[...ch.children].forEach((b,i)=>b.classList.toggle('act',i===0))}
