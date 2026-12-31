@@ -2365,8 +2365,19 @@ body[data-period] #v2 .d2-bg .d2-scrim{background:linear-gradient(180deg,rgba(4,
     var prev=chips.previousElementSibling;
     if(prev&&prev.classList&&prev.classList.contains('lst')) prev.style.setProperty('display','none','important');
   }
+  function dedupe(){
+    document.querySelectorAll('.home-rest .card').forEach(function(c){
+      var nm=c.querySelector('.nm'), mt=c.querySelector('.mt');
+      if(!nm||!mt) return;
+      var t=(nm.textContent||'').trim(), m=(mt.textContent||'').trim();
+      if(!m) return;
+      var parts=t.split('\u2014');
+      var typ=(parts.length>1?parts[parts.length-1]:'').trim();
+      if(typ && (typ===m || m===typ)) mt.style.setProperty('display','none','important');
+    });
+  }
   function fit(){
-    tidy();
+    tidy(); dedupe();
     var st=document.querySelector('#v2 .d2-stage'), card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
     if(!st||!card||!bar) return;
     st.style.setProperty('transform','none','important'); st.style.setProperty('margin-bottom','0px','important');
