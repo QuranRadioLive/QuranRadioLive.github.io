@@ -2316,10 +2316,13 @@ body[data-period="isha"] #v2 .d2-panel{background:linear-gradient(178deg,rgba(18
 #chips button{flex:0 0 auto}
 </style>
 <style id="fit-v">
+#v2{justify-content:flex-start!important}
+#v2 .d2-p5b{display:none!important}
+#v2 .d2-panel{padding-top:9px!important;padding-bottom:9px!important}
 @media (max-height:700px){
  #v2 .d2-hd{padding-top:0!important;padding-bottom:0!important}
  #v2 .d2-stage{margin-top:0!important}
- #v2 .d2-cd{display:none!important}
+ #v2 .d2-cd{margin:2px 0!important}
  #v2 .d2-panel{margin:2px 0!important;padding-top:10px!important;padding-bottom:10px!important}
 }
 #v2 .d2-stage{margin-top:2px!important}
@@ -2335,14 +2338,13 @@ body[data-period="isha"] #v2 .d2-panel{background:linear-gradient(178deg,rgba(18
     var st=document.querySelector('#v2 .d2-stage'), cd=document.querySelector('#v2 .d2-cd'),
         card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
     if(!st||!cd||!card||!bar) return;
-    if(card.previousElementSibling!==cd){ cd.parentNode.insertBefore(card, cd.nextSibling); }
     st.style.setProperty('transform','none','important');
     st.style.setProperty('margin-bottom','0px','important');
     var h=st.getBoundingClientRect().height, k=1;
     for(var i=0;i<4;i++){
       var barTop=bar.getBoundingClientRect().top, need=card.getBoundingClientRect().bottom-(barTop-8);
       if(need<=0.5) break;
-      k=Math.max(0.62, k - need/h);
+      k=Math.max(0.55, k - need/h);
       st.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
       st.style.setProperty('transform-origin','50% 0','important');
       st.style.setProperty('margin-bottom',(-(h*(1-k))).toFixed(1)+'px','important');
