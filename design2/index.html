@@ -2337,6 +2337,11 @@ body[data-period] #v2 .d2-bg .d2-scrim{background:linear-gradient(180deg,rgba(4,
  #v2 .d2-panel{margin:2px 16px!important}
 }
 #v2 .d2-qk,#v2 .d2-search,#v2 .d2-panel{margin-left:16px!important;margin-right:16px!important}
+#v2{min-height:0!important;height:auto!important;padding-bottom:0!important}
+#v2 .d2-bg{height:100vh!important}
+.v2rest{padding-top:10px!important}
+.home-rest .card{margin-left:16px!important;margin-right:16px!important}
+.home-rest > .lst{display:none!important}
 </style>
 <script id="fit-v-js">
 (function(){
@@ -2346,7 +2351,16 @@ body[data-period] #v2 .d2-bg .d2-scrim{background:linear-gradient(180deg,rgba(4,
     st.style.setProperty('transform-origin','50% 0','important');
     st.style.setProperty('margin-bottom',(-(h*(1-k))).toFixed(1)+'px','important');
   }
+  function tidy(){
+    var chips=document.querySelector('#chips');
+    if(!chips) return;
+    var rest=chips.parentElement;
+    if(rest) rest.classList.add('home-rest');
+    var prev=chips.previousElementSibling;
+    if(prev&&prev.classList&&prev.classList.contains('lst')) prev.style.setProperty('display','none','important');
+  }
   function fit(){
+    tidy();
     var st=document.querySelector('#v2 .d2-stage'), card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
     if(!st||!card||!bar) return;
     st.style.setProperty('transform','none','important'); st.style.setProperty('margin-bottom','0px','important');
