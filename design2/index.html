@@ -2151,13 +2151,13 @@ setTimeout(function(){try{v2ring()}catch(e){}},1500);
 <style>#v2 .d2-ring{box-shadow:none!important;filter:none!important}</style>
 <style>#v2 .d2-stage:before{display:none!important}</style>
 <style>
-#v2 .d2-photo{background-size:cover!important;background-position:center center!important;filter:blur(14px) brightness(.62) saturate(.85)!important;transform:scale(1.12)!important}
+#v2 .d2-photo{background-size:cover!important;background-position:center center!important}
 body[data-period="fajr"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-fajr-1080.png)!important}
 body[data-period="dhuhr"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-dhuhr-1080.png)!important}
 body[data-period="asr"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-asr-1080.png)!important}
 body[data-period="maghrib"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-maghrib-1080.png)!important}
 body[data-period="isha"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-isha-1080.png)!important}
-#v2 .d2-scrim,#v2 .d2-vign,#v2 .d2-photo-b,#v2 .d2-stage:before,#v2 .d2-stars{display:none!important}
+#v2 .d2-photo-b,#v2 .d2-stage:before,#v2 .d2-stars{display:none!important}
 </style>
 <style>#v2 .d2-brand{height:38px!important}#v2 .d2-stage{margin-top:-20px!important;height:394px!important}#v2 .d2-hd{padding-bottom:0!important;margin-bottom:0!important}
 #v2 svg.d2-astro{width:378px!important;max-width:none!important;flex:0 0 auto!important}
@@ -2315,4 +2315,44 @@ body[data-period="isha"] #v2 .d2-panel{background:linear-gradient(178deg,rgba(18
 #chips{padding-left:16px!important;padding-right:16px!important;scroll-padding-inline:16px!important;gap:8px!important}
 #chips button{flex:0 0 auto}
 </style>
+<style id="fit-v">
+@media (max-height:700px){
+ #v2 .d2-hd{padding-top:0!important;padding-bottom:0!important}
+ #v2 .d2-stage{margin-top:0!important}
+ #v2 .d2-cd{display:none!important}
+ #v2 .d2-panel{margin:2px 0!important;padding-top:10px!important;padding-bottom:10px!important}
+}
+#v2 .d2-stage{margin-top:2px!important}
+#v2 .d2-cd{margin:6px 0 4px!important}
+#v2 .d2-panel{margin:6px 0 4px!important}
+#v2 .d2-qk{margin:6px 0 4px!important}
+#v2 .d2-search{margin:4px 0 6px!important}
+#v2 #chips{margin-top:8px!important}
+</style>
+<script id="fit-v-js">
+(function(){
+  function fit(){
+    var st=document.querySelector('#v2 .d2-stage'), cd=document.querySelector('#v2 .d2-cd'),
+        card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
+    if(!st||!cd||!card||!bar) return;
+    if(card.previousElementSibling!==cd){ cd.parentNode.insertBefore(card, cd.nextSibling); }
+    st.style.setProperty('transform','none','important');
+    st.style.setProperty('margin-bottom','0px','important');
+    var h=st.getBoundingClientRect().height, k=1;
+    for(var i=0;i<4;i++){
+      var barTop=bar.getBoundingClientRect().top, need=card.getBoundingClientRect().bottom-(barTop-8);
+      if(need<=0.5) break;
+      k=Math.max(0.62, k - need/h);
+      st.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
+      st.style.setProperty('transform-origin','50% 0','important');
+      st.style.setProperty('margin-bottom',(-(h*(1-k))).toFixed(1)+'px','important');
+    }
+    document.documentElement.setAttribute('data-fit',k.toFixed(3));
+  }
+  window.fitHomeV=fit;
+  addEventListener('load',function(){fit();setTimeout(fit,500);setTimeout(fit,1500);});
+  addEventListener('resize',fit);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)fit();});
+})();
+</script>
 </body></html>
