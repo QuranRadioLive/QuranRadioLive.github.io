@@ -2317,39 +2317,46 @@ body[data-period="isha"] #v2 .d2-panel{background:linear-gradient(178deg,rgba(18
 </style>
 <style id="fit-v">
 #v2{justify-content:flex-start!important}
+body[data-period] #v2 .d2-bg .d2-scrim{background:linear-gradient(180deg,rgba(4,15,12,.52) 0%,rgba(5,19,15,.28) 10%,rgba(6,23,18,.14) 22%,rgba(6,23,18,.16) 38%,rgba(6,22,18,.20) 50%,rgba(5,18,14,.26) 62%,rgba(4,13,11,.34) 74%,rgba(4,13,11,.42) 88%,rgba(4,13,11,.48) 100%)!important}
+.d2-vign{background:linear-gradient(90deg,rgba(3,12,9,.22) 0%,rgba(3,12,9,0) 15%,rgba(3,12,9,0) 78%,rgba(3,12,9,.38) 100%),radial-gradient(ellipse 80% 64% at 50% 30%,rgba(0,0,0,0) 46%,rgba(4,14,11,.20) 76%,rgba(3,10,8,.36) 100%)!important}
+
 #v2 .d2-p5b{display:none!important}
 #v2 .d2-panel{padding-top:9px!important;padding-bottom:9px!important}
-@media (max-height:700px){
- #v2 .d2-hd{padding-top:0!important;padding-bottom:0!important}
- #v2 .d2-stage{margin-top:0!important}
- #v2 .d2-cd{margin:2px 0!important}
- #v2 .d2-panel{margin:2px 0!important;padding-top:10px!important;padding-bottom:10px!important}
-}
 #v2 .d2-stage{margin-top:2px!important}
 #v2 .d2-cd{margin:6px 0 4px!important}
 #v2 .d2-panel{margin:6px 0 4px!important}
 #v2 .d2-qk{margin:6px 0 4px!important}
 #v2 .d2-search{margin:4px 0 6px!important}
 #v2 #chips{margin-top:8px!important}
+@media (max-height:700px){
+ #v2 .d2-hd{padding-top:0!important;padding-bottom:0!important}
+ #v2 .d2-stage{margin-top:0!important}
+ #v2 .d2-cd{margin:2px 0!important}
+ #v2 .d2-qk{margin:2px 16px!important}
+ #v2 .d2-search{margin:2px 16px!important}
+ #v2 .d2-panel{margin:2px 16px!important}
+}
+#v2 .d2-qk,#v2 .d2-search,#v2 .d2-panel{margin-left:16px!important;margin-right:16px!important}
 </style>
 <script id="fit-v-js">
 (function(){
+  function apply(st,h,k){
+    if(k>=0.999){ st.style.setProperty('transform','none','important'); st.style.setProperty('margin-bottom','0px','important'); return; }
+    st.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
+    st.style.setProperty('transform-origin','50% 0','important');
+    st.style.setProperty('margin-bottom',(-(h*(1-k))).toFixed(1)+'px','important');
+  }
   function fit(){
-    var st=document.querySelector('#v2 .d2-stage'), cd=document.querySelector('#v2 .d2-cd'),
-        card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
-    if(!st||!cd||!card||!bar) return;
-    st.style.setProperty('transform','none','important');
-    st.style.setProperty('margin-bottom','0px','important');
-    var h=st.getBoundingClientRect().height, k=1;
-    for(var i=0;i<4;i++){
-      var barTop=bar.getBoundingClientRect().top, need=card.getBoundingClientRect().bottom-(barTop-8);
-      if(need<=0.5) break;
-      k=Math.max(0.55, k - need/h);
-      st.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
-      st.style.setProperty('transform-origin','50% 0','important');
-      st.style.setProperty('margin-bottom',(-(h*(1-k))).toFixed(1)+'px','important');
-    }
-    document.documentElement.setAttribute('data-fit',k.toFixed(3));
+    var st=document.querySelector('#v2 .d2-stage'), card=document.querySelector('#v2 .d2-panel'), bar=document.querySelector('#bar');
+    if(!st||!card||!bar) return;
+    st.style.setProperty('transform','none','important'); st.style.setProperty('margin-bottom','0px','important');
+    var h=st.getBoundingClientRect().height, limit=bar.getBoundingClientRect().top-8;
+    var fits=function(k){ apply(st,h,k); return card.getBoundingClientRect().bottom<=limit; };
+    if(fits(1)) { document.documentElement.setAttribute('data-fit','1'); return; }
+    var lo=0.4, hi=1, mid;
+    for(var i=0;i<9;i++){ mid=(lo+hi)/2; if(fits(mid)) lo=mid; else hi=mid; }
+    apply(st,h,lo);
+    document.documentElement.setAttribute('data-fit',lo.toFixed(3));
   }
   window.fitHomeV=fit;
   addEventListener('load',function(){fit();setTimeout(fit,500);setTimeout(fit,1500);});
