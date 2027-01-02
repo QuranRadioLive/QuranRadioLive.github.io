@@ -521,6 +521,32 @@ html[data-p] #mqc .last{color:#f0dfae}
 #sch .d3w.on rect{animation-play-state:running}
 @keyframes d3bar{from{transform:scaleY(.34)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){#sch .d3w rect{animation:none}}
+
+/* ===== ١) أيقونات شفافة زي الرئيسية: جليف مجرّد، بدون دايرة ولا خلفية ===== */
+.sm,.fv{border:0;background:none;border-radius:0}
+.sm{color:var(--mute)}
+.fv{color:var(--mute)}
+.fv.on{color:var(--gold);background:none;border:0}
+
+/* ===== ٣) نافذة متابعة الختمة: زجاج زي كروت الشاشة ===== */
+#kd{
+  background-image:linear-gradient(rgba(8,33,26,.60),rgba(8,33,26,.74)),var(--cardbg);
+  background-size:cover;background-position:center;
+  border:1px solid var(--glass-b);
+  box-shadow:0 26px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);
+  color:#eaf3ee}
+#kd::backdrop{background:rgba(4,14,11,.52);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#kd h3{color:var(--gold);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#kd .fl,#kd .fl2,#kd .hint2{color:#d3e2d9;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#kd .fl select{background:rgba(6,26,20,.55);border-color:rgba(236,214,152,.36);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+#kd .fl select option{background:#0e2f24;color:#fff}
+#kd .opt{background:rgba(6,26,20,.42);border-color:rgba(236,214,152,.32);color:#eaf3ee}
+#kd .opt.sel{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-color:var(--gold);font-weight:700}
+#kd .now{color:var(--gold);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#kd .bt button,#kd #kdClose{background:rgba(6,26,20,.45);border-color:rgba(236,214,152,.34);color:var(--gold)}
+#kd .bt .pri{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -1696,6 +1722,64 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
  function tick(){ drawKh(); drawMq(); }
  tick(); setInterval(tick,500);
  document.addEventListener('visibilitychange',function(){ if(!document.hidden) tick() });
+})();
+</script>
+<script>
+/* ===== ٢) صفحة المصحف تكبر: نعرض محتوى الصفحة نفسها بدل الورق الفاضي حواليها ===== */
+(function(){
+ var cache={};
+ function bbox(im){
+  var k=im.currentSrc||im.src; if(!k) return null; if(cache[k]!==undefined) return cache[k];
+  try{
+   var w=im.naturalWidth,h=im.naturalHeight; if(!w||!h) return null;
+   var c=document.createElement('canvas'); c.width=w; c.height=h;
+   var g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0);
+   var d=g.getImageData(0,0,w,h).data;
+   var minX=w,maxX=-1,minY=h,maxY=-1;
+   for(var y=0;y<h;y+=2){ var row=y*w*4;
+    for(var x=0;x<w;x+=2){ var i=row+x*4;
+     if(d[i]<240||d[i+1]<240||d[i+2]<240){
+      if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; } } }
+   if(maxX<0||maxY<0){ cache[k]=null; return null }
+   var pad=0.032;
+   var bw=maxX-minX+1, bh=maxY-minY+1;
+   var r={l:Math.max(0,minX-bw*pad), t:Math.max(0,minY-bh*pad),
+          w:Math.min(w,bw*(1+pad*2)), h:Math.min(h,bh*(1+pad*2))};
+   cache[k]=r; return r;
+  }catch(e){ cache[k]=null; return null }
+ }
+ function fitOne(el,bb,sx,sy){
+  if(!el||!bb) return;
+  var nw=el.naturalWidth||1080, nh=el.naturalHeight||1544;
+  el.style.width=(nw*sx)+'px'; el.style.height=(nh*sy)+'px';
+  el.style.left=(-bb.l*sx)+'px'; el.style.top=(-bb.t*sy)+'px';
+ }
+ function apply(){
+  var st=document.getElementById('mqStage'), bx=document.getElementById('mqBox');
+  var im=document.getElementById('mqImg');
+  if(!st||!bx||!im||!im.naturalWidth) return;
+  var bb=bbox(im); if(!bb) return;
+  var R=st.getBoundingClientRect();
+  var aw=Math.max(80,R.width-6), ah=Math.max(80,R.height-6);
+  var ar=bb.w/bb.h, w=aw, h=w/ar;
+  if(h>ah){ h=ah; w=h*ar }
+  bx.style.width=w+'px'; bx.style.height=h+'px'; bx.style.overflow='hidden';
+  var sx=w/bb.w, sy=h/bb.h;
+  fitOne(im,bb,sx,sy);
+  var bk=document.getElementById('mqPgBack');
+  if(bk&&bk.naturalWidth){ var bb2=bbox(bk); if(bb2) fitOne(bk,bb2,w/bb2.w,h/bb2.h) }
+ }
+ var mo=new MutationObserver(function(){ apply() });
+ function hook(){
+  ['mqImg','mqPgBack'].forEach(function(id){ var el=document.getElementById(id); if(el) el.crossOrigin='anonymous' });
+  var bx=document.getElementById('mqBox'); if(!bx) return;
+  mo.observe(bx,{attributes:true,attributeFilter:['style']});
+  var im=document.getElementById('mqImg');
+  if(im){ im.addEventListener('load',function(){ setTimeout(apply,30) }); im.addEventListener('load',apply) }
+  var bk=document.getElementById('mqPgBack'); if(bk) bk.addEventListener('load',function(){ setTimeout(apply,30) });
+ }
+ hook(); apply(); setInterval(apply,600);
+ window.__mqFit=apply;
 })();
 </script>
 </body></html>
