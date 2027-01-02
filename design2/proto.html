@@ -1818,11 +1818,11 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
 
  var CORS_OK=/(^|\.)(radiojar\.com|akamaized\.net|webvideocore\.net)$/;
  var ctx=null,ana=null,srcN=null,td=null,fd=null,ready=false;
- var L=0, prog=0, sweep=0, last=0;
+ var L=0, prog=0, sweep=0, last=0, silent=0, fallback=false;
  var NB=42, lastF=[];
 
  function initAudio(){
-  if(ctx) return;
+  if(ctx){ if(ctx.state==='suspended'){ try{ ctx.resume() }catch(e){} } return }
   try{
    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
    var u=a.currentSrc||a.src||'';
@@ -1906,8 +1906,17 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
   var r=ready?level():0;
   var gain=mode===2?9:mode===3?8:mode===4?8:7.5;
   var target=Math.min(1,Math.pow(Math.min(1,r*gain),0.8));
+  /* if the device gives us no samples while playing (blocked analyser, CORS, iOS),
+     fall back to a visible breathing motion instead of a dead flat line */
+  if(playing && target<0.05) silent+=dt; else silent=0;
+  if(silent>1.2) fallback=true;
+  if(fallback && target>0.12) fallback=false;
   var k=target>L?0.45:0.14;
   L+=(target-L)*k;
+  if(fallback){
+   var T=performance.now()/1000;
+   L=0.42+0.30*(0.5+0.5*Math.sin(T*1.9))*(0.7+0.3*Math.sin(T*0.63+1.1));
+  }
 
   var d=a.duration;
   if(isFinite(d)&&d>1){ prog=Math.min(1,a.currentTime/d) }
@@ -1917,6 +1926,13 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
   var g=cv.getContext('2d'); if(!g) return;
   g.clearRect(0,0,cw,ch);
   var F=bars(NB);
+  if(fallback){
+   var T2=performance.now()/1000;
+   for(var fi=0;fi<NB;fi++){
+     var a1=Math.sin(T2*2.3+fi*0.42), a2=Math.sin(T2*1.17+fi*0.21+2.1), a3=Math.sin(T2*3.7+fi*0.73+0.6);
+     F[fi]=Math.max(0.06, Math.min(1, 0.34+0.30*a1+0.20*a2+0.12*a3));
+   }
+  }
   if(playing) lastF=F;
   var amp = playing ? (0.32+0.68*L) : 0.34;
   var shape = playing ? F : lastF.map(function(v){return v*0.55});
@@ -2040,6 +2056,13 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
  document.head.appendChild(st);
 
  mount();
+ /* iOS/Safari only lets an AudioContext run after a real gesture: hook the gestures we get */
+ ['pointerdown','touchend','click','keydown'].forEach(function(ev){
+   document.addEventListener(ev, function(){ if(!a.paused||a.readyState>0) initAudio() }, {passive:true});
+ });
+ a.addEventListener('play', initAudio);
+ a.addEventListener('playing', initAudio);
+ sch && sch.addEventListener('click', initAudio);
  raf=requestAnimationFrame(frame);
  window.__waveProg=function(v){sweep=v};
  window.__waveLevel=function(){ return {mode:mode,ready:ready,td:!!td,fd:!!fd,ctx:ctx&&ctx.state,
