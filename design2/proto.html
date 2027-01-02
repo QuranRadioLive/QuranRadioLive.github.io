@@ -547,6 +547,10 @@ html[data-p] #mqc .last{color:#f0dfae}
 #kd .now{color:var(--gold);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 #kd .bt button,#kd #kdClose{background:rgba(6,26,20,.45);border-color:rgba(236,214,152,.34);color:var(--gold)}
 #kd .bt .pri{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;border-color:var(--gold);font-weight:700}
+/* ===== ٥) الأسماء والأوصاف الطويلة: نقاط بدل القص المفاجئ ===== */
+#list .card .tx{min-width:0}
+#list .card .nm,#list .card .mt{text-overflow:ellipsis}
+
 /* ===== ٤) كروت اللستة زجاج + طبقة تعتيم معتمدة (أحمد: «بتعتيم») ===== */
 html[data-p] #list .card{
   background-image:linear-gradient(rgba(8,33,26,.26),rgba(8,33,26,.26)),linear-gradient(var(--tint),var(--tint)),var(--cardbg);
