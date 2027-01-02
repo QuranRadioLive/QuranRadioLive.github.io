@@ -460,24 +460,27 @@ html[data-p] #mqc{background-image:linear-gradient(var(--tint),var(--tint)),var(
 html[data-p] #kh.off{border-style:solid;box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-hi)}
 
 /* 1. search */
-html[data-p] .sbox{margin:14px 0 8px;border-radius:16px;--tint:rgba(8,33,26,.56)}
+html[data-p] .sbox{margin:8px 0 6px;border-radius:16px;--tint:rgba(8,33,26,.56)}
 html[data-p] .sbox input{background:transparent;color:#f4f8f5}
 html[data-p] .sbox input::placeholder{color:#f2f7f4;opacity:1}
 
 /* 2. listening counter */
-html[data-p] .lst{justify-content:center;border-radius:999px;padding:6px 14px;margin:10px auto 8px;
+html[data-p] .lst{justify-content:center;border-radius:999px;padding:5px 14px;margin:6px auto 6px;
   width:fit-content;max-width:100%;color:#e4eee8;--tint:rgba(8,33,26,.52)}
 html[data-p] .lst b{color:var(--gold)}
 
 /* 3. chips (the three buttons) */
-html[data-p] #chips{position:static;background:none;padding:4px 0 12px;-webkit-mask-image:linear-gradient(to left,#000 88%,transparent 100%);mask-image:linear-gradient(to left,#000 88%,transparent 100%)}
+html[data-p] #chips{position:static;background:none;padding:4px 0 10px;flex-wrap:wrap;overflow:visible;gap:6px}
 html[data-p] #chips button{background:rgba(8,33,26,.68);border:1px solid var(--glass-b);color:#eaf3ee;
-  box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-hi)}
+  box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-hi);
+  font-size:13px;padding:8px 12px;line-height:1.2}
+html[data-p] body{padding-bottom:150px}
 html[data-p] #chips button.act{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#0a221a;
   border-color:var(--gold);font-weight:700}
 
 /* 4-6. now/next, khatma, mushaf */
-html[data-p] #sch,html[data-p] #kh,html[data-p] #mqc{border-radius:20px}
+html[data-p] #sch,html[data-p] #kh,html[data-p] #mqc{border-radius:20px;margin-bottom:10px}
+html[data-p] header{padding:14px 16px 4px}
 html[data-p] #kh .hd,html[data-p] #mqc .hd{color:var(--gold)}
 html[data-p] #kh.off p{color:#e4eee8}
 html[data-p] #mqc .last{color:#f0dfae}
@@ -1524,6 +1527,39 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
   }
   if(document.readyState==='complete') setTimeout(warm,900);
   else window.addEventListener('load', function(){ setTimeout(warm,900); });
+
+  /* put the three block buttons first, in this order, so they are always on the first line */
+  var chipObs = null, chipBusy = false;
+  function orderChips(){
+    var ch = document.getElementById('chips');
+    if(!ch || chipBusy) return;
+    chipBusy = true;
+    if(chipObs) chipObs.disconnect();
+    var want = ['المفضلة','آخر ما سمعت','البث المباشر الرسمي'];
+    var kids = [].slice.call(ch.children);
+    var ranked = kids.map(function(el,i){
+      var k = want.indexOf(el.textContent.trim());
+      return {el: el, rank: k < 0 ? 99 : k, i: i};
+    }).sort(function(a,b){ return a.rank - b.rank || a.i - b.i; });
+    ranked.forEach(function(r){ ch.appendChild(r.el); });
+    /* this round's block carries three buttons only: the named ones first, then fill up to three
+       so the row is never empty; everything else stays in the list itself. */
+    var shown = 0;
+    ranked.forEach(function(r){
+      var named = r.rank < 99;
+      var keep = shown < 3 && (named || shown < 3);
+      r.el.style.display = keep ? '' : 'none';
+      if(keep) shown++;
+    });
+    if(chipObs) chipObs.observe(ch,{childList:true});
+    chipBusy = false;
+  }
+  var chipsEl = document.getElementById('chips');
+  if(chipsEl && window.MutationObserver){
+    chipObs = new MutationObserver(function(){ setTimeout(orderChips, 0); });
+    chipObs.observe(chipsEl,{childList:true});
+    setTimeout(orderChips, 300);
+  }
 
   /* perf switch: if the glass blur costs frames, html.noblur turns it off */
   window.__glassBlur = function(on){ document.documentElement.classList.toggle('noblur', !on); };
