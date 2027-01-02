@@ -1585,7 +1585,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
     KEYS.forEach(function(key){
       if(key===k) return;
       var img=new Image(); img.decoding='async'; img.src=BG[key];
-      img.onload=function(){ if(layers[key]) layers[key].style.backgroundImage='url("'+BG[key]+'")'; };
+      img.onload=function(){ if(layers[key]) layers[key].style.backgroundImage='url("'+ROOT+'bg-'+key+'.webp")'; };
     });
   }
   if(document.readyState==='complete') setTimeout(warm,900);
@@ -1780,6 +1780,260 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
  }
  hook(); apply(); setInterval(apply,600);
  window.__mqFit=apply;
+})();
+</script>
+<script>/* ===== wave styles — driven by the real audio element (only with ?wave=1..4) =====
+   1 progress wave (gold = what you already heard, light = what's coming, thin playhead)
+   2 mirrored bars (Apple Music style)
+   3 one smooth line
+   4 circular pulse around the play button
+   The default prototype keeps the current wave: this module does nothing without ?wave=. */
+(function(){
+ var q=new URLSearchParams(location.search).get('wave');
+ var mode = (q===null||q==='') ? 1 : parseInt(q,10);   /* style 1 is the default */
+ if(!(mode>=1&&mode<=4)) return;
+ var a=document.getElementById('a'); if(!a) return;
+ var sch=document.getElementById('sch');
+ var host=sch?sch.querySelector('.d3w'):null;
+ var pb=document.getElementById('pb');
+
+ /* the media element must load with CORS before any playback, otherwise the analyser
+    receives silence. If the host refuses, fall back to plain loading. */
+ var weSetCross=false;
+ try{ if(!a.crossOrigin){ a.crossOrigin='anonymous'; weSetCross=true } }catch(e){}
+ a.addEventListener('error',function(){
+   if(weSetCross && a.error){ weSetCross=false; try{ a.crossOrigin=null; a.load() }catch(e){} }
+ });
+
+ var CORS_OK=/(^|\.)(radiojar\.com|akamaized\.net|webvideocore\.net)$/;
+ var ctx=null,ana=null,srcN=null,td=null,fd=null,ready=false;
+ var L=0, prog=0, sweep=0, last=0;
+ var NB=42, lastF=[];
+
+ function initAudio(){
+  if(ctx) return;
+  try{
+   var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+   var u=a.currentSrc||a.src||'';
+   var hn=''; try{ hn=new URL(u,location.href).hostname }catch(e){}
+   if(hn && !CORS_OK.test(hn)) return;
+   ctx=new AC();
+   srcN=ctx.createMediaElementSource(a);
+   ana=ctx.createAnalyser(); ana.fftSize=512; ana.smoothingTimeConstant=.72;
+   srcN.connect(ana); ana.connect(ctx.destination);
+   td=new Uint8Array(ana.fftSize); fd=new Uint8Array(ana.frequencyBinCount);
+   ready=true;
+  }catch(e){ ready=false }
+ }
+ function level(){
+  if(!ready||!td) return 0;
+  ana.getByteTimeDomainData(td);
+  var s=0; for(var i=0;i<td.length;i++){ var v=(td[i]-128)/128; s+=v*v }
+  return Math.sqrt(s/td.length);
+ }
+ /* per-bar values 0..1: log-spaced bins over the speech band, auto-gained so the
+    shape is always readable, while the overall level still gates the amplitude. */
+ function bars(n){
+  var out=new Array(n), F=fd;
+  if(!ready||!F||!F.length){ for(var i0=0;i0<n;i0++) out[i0]=lastF[i0]||0; return out }
+  ana.getByteFrequencyData(F);
+  var hi=Math.min(F.length-1, 110), mx=0;
+  for(var i=1;i<=hi;i++) if(F[i]>mx) mx=F[i];
+  var norm = mx>10 ? Math.min(2.1, 220/mx) : 0;
+  for(var i=0;i<n;i++){
+   var t=i/(n-1);
+   var b0=1+Math.round(Math.pow(t,1.7)*(hi-1));
+   var b1=1+Math.round(Math.pow((i+1)/(n-1),1.7)*(hi-1));
+   var m=0;
+   for(var b=b0;b<=Math.max(b0,b1);b++) if(F[b]>m) m=F[b];
+   var f=Math.min(1, (m/255)*norm);
+   out[i]=Math.pow(f,0.78);
+  }
+  return out;
+ }
+
+ /* ---------- surface ---------- */
+ var cv=document.createElement('canvas'); cv.className='wcv'; cv.setAttribute('aria-hidden','true');
+ var cw=0,ch=0,dpr=Math.min(3,window.devicePixelRatio||1);
+ function mount(){
+  if(mode===4){ cv.style.display='none'; rings(); return }
+  if(host){ host.innerHTML=''; host.appendChild(cv) }
+  else if(sch){ sch.appendChild(cv) }
+  size();
+ }
+ function size(){
+  var w=(host&&host.clientWidth)||(cv.parentNode&&cv.parentNode.clientWidth)||330;
+  var h=mode===3?26:38;
+  cw=w; ch=h;
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+ }
+ window.addEventListener('resize',function(){ if(mode!==4) size() });
+
+ function rings(){
+  if(!pb) return;
+  var box=document.createElement('span'); box.className='wpulse'; box.setAttribute('aria-hidden','true');
+  for(var i=0;i<3;i++){ var r=document.createElement('i'); box.appendChild(r) }
+  pb.parentNode.insertBefore(box,pb);
+  pb.style.position='relative'; pb.style.zIndex='2';
+  window.__rings=[].slice.call(box.children);
+ }
+
+ /* ---------- frame ---------- */
+ function frame(t){
+  raf=requestAnimationFrame(frame);
+  try{ frameBody(t) }catch(e){ window.__waveErr=(e&&e.stack)||String(e) }
+ }
+ var raf=0;
+ function frameBody(t){
+  var dt=Math.min(64,t-last)/1000; last=t;
+  var playing=!a.paused&&!a.ended&&a.readyState>2;
+  if(playing) initAudio();
+  if(ready&&ctx&&ctx.state==='suspended') ctx.resume();
+
+  var r=ready?level():0;
+  var gain=mode===2?9:mode===3?8:mode===4?8:7.5;
+  var target=Math.min(1,Math.pow(Math.min(1,r*gain),0.8));
+  var k=target>L?0.45:0.14;
+  L+=(target-L)*k;
+
+  var d=a.duration;
+  if(isFinite(d)&&d>1){ prog=Math.min(1,a.currentTime/d) }
+  else { if(playing){ sweep+=dt/26; if(sweep>1) sweep-=1 } prog=sweep }
+
+  if(mode===4){ paintRings(playing); return }
+  var g=cv.getContext('2d'); if(!g) return;
+  g.clearRect(0,0,cw,ch);
+  var F=bars(NB);
+  if(playing) lastF=F;
+  var amp = playing ? (0.32+0.68*L) : 0.34;
+  var shape = playing ? F : lastF.map(function(v){return v*0.55});
+  if(!shape.length) shape=new Array(NB).fill(0);
+
+  if(mode===1) drawProgress(g,playing,shape,amp);
+  else if(mode===2) drawMirror(g,playing,shape,amp);
+  else drawLine(g,playing,amp);
+ }
+
+ function goldGrad(g,x0,x1,alpha){
+  var lg=g.createLinearGradient(x0,0,x1,0);
+  lg.addColorStop(0,'rgba(224,195,119,'+(0.85*alpha)+')');
+  lg.addColorStop(.45,'rgba(253,241,205,'+alpha+')');
+  lg.addColorStop(1,'rgba(224,195,119,'+(0.8*alpha)+')');
+  return lg;
+ }
+ function pill(g,x,y,w,h){
+  var rr=Math.min(w/2,h/2);
+  g.beginPath();
+  g.moveTo(x+rr,y); g.lineTo(x+w-rr,y);
+  g.quadraticCurveTo(x+w,y,x+w,y+rr); g.lineTo(x+w,y+h-rr);
+  g.quadraticCurveTo(x+w,y+h,x+w-rr,y+h); g.lineTo(x+rr,y+h);
+  g.quadraticCurveTo(x,y+h,x,y+h-rr); g.lineTo(x,y+rr);
+  g.quadraticCurveTo(x,y,x+rr,y); g.closePath(); g.fill();
+ }
+
+ /* style 1 — progress wave */
+ function drawProgress(g,playing,shape,amp){
+  var N=shape.length, bw=2.4, gap=(cw-N*bw)/(N-1), mid=ch/2, maxH=ch-5;
+  var px=prog*cw;
+  for(var i=0;i<N;i++){
+   var x=i*(bw+gap), cx=x+bw/2;
+   var h=3.0 + shape[i]*amp*maxH*0.95;
+   var edge=Math.abs(cx-px), fade=Math.max(0,1-edge/((bw+gap)*2.2));
+   if(cx<=px){
+     g.fillStyle=goldGrad(g,x,x+bw,0.95);
+     pill(g,x,mid-h/2,bw,h);
+     if(fade>0){ g.globalAlpha=1-fade; g.fillStyle='rgba(228,240,233,'+(playing?0.32:0.22)+')';
+       pill(g,x,mid-h/2,bw,h); g.globalAlpha=1 }
+   } else {
+     g.fillStyle='rgba(228,240,233,'+(playing?0.32:0.22)+')';
+     pill(g,x,mid-h/2,bw,h);
+     if(fade>0){ g.globalAlpha=fade; g.fillStyle=goldGrad(g,x,x+bw,0.95);
+       pill(g,x,mid-h/2,bw,h); g.globalAlpha=1 }
+   }
+  }
+  if(px>2&&px<cw-2){
+   g.save();
+   g.shadowColor='rgba(253,241,205,.9)'; g.shadowBlur=8;
+   g.fillStyle='rgba(255,251,235,.97)';
+   g.fillRect(px-0.9,mid-maxH/2-1.5,1.8,maxH+3);
+   g.restore();
+   g.fillStyle='rgba(253,241,205,.95)';
+   g.beginPath(); g.arc(px,mid-maxH/2-3.5,2.2,0,7); g.fill();
+  }
+ }
+
+ /* style 2 — mirrored bars */
+ function drawMirror(g,playing,shape,amp){
+  var N=shape.length, bw=3.0, gap=(cw-N*bw)/(N-1), mid=ch/2, maxH=ch-4;
+  for(var i=0;i<N;i++){
+   var x=i*(bw+gap);
+   var h=2.4 + shape[i]*amp*maxH*0.5;
+   g.fillStyle=goldGrad(g,x,x+bw,playing?0.95:0.6);
+   pill(g,x,mid-h,bw,h*2);
+  }
+  g.fillStyle='rgba(253,241,205,'+(playing?0.20:0.13)+')';
+  g.fillRect(0,mid-0.5,cw,1);
+ }
+
+ /* style 3 — one smooth line */
+ function drawLine(g,playing,amp){
+  var N=90, mid=ch/2, maxH=ch-7;
+  var TD=td||[];
+  if(ready&&TD.length) ana.getByteTimeDomainData(TD);
+  var pts=[];
+  for(var i=0;i<N;i++){
+   var v=0;
+   if(TD.length){ var j=Math.floor(i/N*TD.length); v=(TD[j]-128)/128 }
+   var h=v*amp*maxH*1.5;
+   pts.push([i*(cw/(N-1)), mid+Math.max(-maxH/2,Math.min(maxH/2,h))]);
+  }
+  for(var pass=0;pass<2;pass++)
+   for(var i2=1;i2<pts.length-1;i2++) pts[i2][1]=(pts[i2-1][1]+pts[i2][1]*2+pts[i2+1][1])/4;
+  g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
+  for(var i3=1;i3<pts.length-1;i3++){
+   var xc=(pts[i3][0]+pts[i3+1][0])/2, yc=(pts[i3][1]+pts[i3+1][1])/2;
+   g.quadraticCurveTo(pts[i3][0],pts[i3][1],xc,yc);
+  }
+  g.strokeStyle=goldGrad(g,0,cw,playing?0.95:0.62);
+  g.lineWidth=2.1; g.lineJoin='round'; g.lineCap='round';
+  g.shadowColor='rgba(224,195,119,.5)'; g.shadowBlur=playing?9:3;
+  g.stroke(); g.shadowBlur=0;
+  g.lineTo(cw,mid); g.lineTo(0,mid); g.closePath();
+  var fg=g.createLinearGradient(0,0,0,ch);
+  fg.addColorStop(0,'rgba(224,195,119,.20)'); fg.addColorStop(1,'rgba(224,195,119,0)');
+  g.fillStyle=fg; g.fill();
+ }
+
+ function paintRings(playing){
+  var rs=window.__rings; if(!rs) return;
+  for(var i=0;i<rs.length;i++){
+   var ph=((performance.now()/1000)+i*0.45)%1.7;
+   var s=1+(0.18+0.85*L)*ph;
+   var o=Math.max(0,1-ph/1.7)*(0.08+0.5*L);
+   rs[i].style.transform='scale('+s.toFixed(3)+')';
+   rs[i].style.opacity=o.toFixed(3);
+  }
+ }
+
+ var st=document.createElement('style');
+ st.textContent=[
+  '#sch .d3w{height:38px}',
+  '#sch .d3w .wcv{display:block;width:100%}',
+  '.wpulse{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}',
+  '.wpulse i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(253,241,205,.8);',
+  '  box-shadow:0 0 12px rgba(224,195,119,.5);transform-origin:50% 50%;opacity:0}',
+  '#bar .in{position:relative}'
+ ].join('\n');
+ document.head.appendChild(st);
+
+ mount();
+ raf=requestAnimationFrame(frame);
+ window.__waveProg=function(v){sweep=v};
+ window.__waveLevel=function(){ return {mode:mode,ready:ready,td:!!td,fd:!!fd,ctx:ctx&&ctx.state,
+   level:+L.toFixed(3),prog:+prog.toFixed(3),playing:!a.paused&&!a.ended,
+   t:+a.currentTime.toFixed(1),dur:a.duration} };
 })();
 </script>
 </body></html>
